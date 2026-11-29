@@ -211,7 +211,11 @@ for (const viewport of viewports) {
               await page.waitForFunction(() => document.querySelector('.mealpha-sidebar-panel')?.getBoundingClientRect().width > 200, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: keyboard focus did not expand desktop navigation`));
               await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
               await page.mouse.move(20, viewport.height - 20);
-              await page.waitForFunction(() => document.querySelector('.mealpha-sidebar-panel')?.getBoundingClientRect().width < 100, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: desktop navigation did not collapse after focus left`));
+              await page.waitForFunction(() => {
+                const panel = document.querySelector('.mealpha-sidebar-panel');
+                const aside = panel?.closest('aside');
+                return !!panel && !!aside && panel.getBoundingClientRect().width < 100 && aside.getBoundingClientRect().width < 100;
+              }, undefined, { timeout: 4000 }).catch(() => failures.push(`${viewport.name}: desktop navigation did not collapse after focus left`));
               const collapsedGeometry = await page.evaluate(() => {
                 const aside = document.querySelector('aside[aria-label="Primary navigation"], aside[aria-label="ناوبری اصلی"]');
                 const main = document.querySelector('.mealpha-layout-main');
@@ -547,7 +551,7 @@ for (const viewport of viewports) {
     } else failures.push(`${viewport.name}: dedicated profile save button is missing`);
   } else failures.push(`${viewport.name}: profile name field is missing`);
   if (!(await page.getByText('راهنمای کامل راه‌اندازی Dropbox').count())) failures.push(`${viewport.name}: Dropbox setup guide is missing`);
-  const brandImage = page.locator('img[src="/mealpha-brand.webp"][alt*="MeAlpha Pro"]:visible').first();
+  const brandImage = page.locator('img[src="/mealpha-brand.svg"][alt*="MeAlpha Pro"]:visible').first();
   if (!(await brandImage.count())) failures.push(`${viewport.name}: visible approved brand image is missing`);
   else {
     const brandMetrics = await brandImage.evaluate(img => {
