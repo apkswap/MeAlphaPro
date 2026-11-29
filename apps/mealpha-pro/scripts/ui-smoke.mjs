@@ -126,7 +126,18 @@ for (const viewport of viewports) {
   page.on('pageerror', error => failures.push(`${viewport.name}: ${error.message}`));
   page.on('console', message => { if (message.type() === 'error') failures.push(`${viewport.name} console: ${message.text()}`); });
   await page.goto('http://127.0.0.1:8080/', { waitUntil: 'networkidle' });
-  await page.locator('h1').first().waitFor({ timeout: 20000 });
+  try {
+    await page.locator('h1').first().waitFor({ timeout: 20000 });
+  } catch (error) {
+    const startupSnapshot = await page.evaluate(() => ({
+      title: document.title,
+      bodyText: (document.body.innerText || '').slice(0, 1600),
+      rootHtml: (document.querySelector('#root')?.innerHTML || '').slice(0, 2400),
+      visibleHeadings: [...document.querySelectorAll('h1,h2,h3')].map(node => node.textContent?.trim()).filter(Boolean).slice(0, 12)
+    }));
+    await page.screenshot({ path: `ui-startup-failure-${viewport.name}.png`, fullPage: true }).catch(() => {});
+    throw new Error(`App did not render its dashboard heading at ${viewport.name}. Browser errors: ${JSON.stringify(failures)}. DOM snapshot: ${JSON.stringify(startupSnapshot)}. Original wait error: ${error instanceof Error ? error.message : String(error)}`);
+  }
   const brandAssetMetrics = await page.evaluate(async () => {
     const image = new Image();
     image.src = '/mealpha-brand.svg';
