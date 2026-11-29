@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Render all platform icons from the same vector source.
+ * Render all platform icons from the approved raster brand source.
  * Requires sharp (installed by the Windows and Android build workflows).
  */
 import fs from 'node:fs/promises';
@@ -9,13 +9,13 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SVG = path.join(ROOT, 'public', 'mealpha.svg');
-const source = await fs.readFile(SVG);
+const BRAND_IMAGE = path.join(ROOT, 'public', 'mealpha-brand.webp');
+const source = await fs.readFile(BRAND_IMAGE);
 const target = process.argv[2] || 'all';
 
 async function render(size) {
-  return sharp(source, { density: 768 })
-    .resize(size, size, { fit: 'cover', position: 'centre' })
+  return sharp(source)
+    .resize(size, size, { fit: 'contain', background: { r: 4, g: 10, b: 34, alpha: 1 } })
     .png({ compressionLevel: 9, adaptiveFiltering: true })
     .toBuffer();
 }
@@ -44,7 +44,7 @@ async function generateWindows() {
   const output = path.join(ROOT, 'build', 'mealpha.ico');
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, Buffer.concat([directory, ...images.map((image) => image.bytes)]));
-  console.log('Generated ' + images.length + ' vector-derived Windows icon sizes: ' + output);
+  console.log('Generated ' + images.length + ' approved-brand Windows icon sizes: ' + output);
 }
 
 async function generateAndroid() {
@@ -76,7 +76,7 @@ async function generateAndroid() {
     '    <foreground android:drawable="@mipmap/ic_launcher_foreground" />\n' +
     '</adaptive-icon>\n',
   );
-  console.log('Generated full-resolution vector Android launcher icons.');
+  console.log('Generated full-resolution approved-brand Android launcher icons.');
 }
 
 if (target === '--windows' || target === 'all') await generateWindows();

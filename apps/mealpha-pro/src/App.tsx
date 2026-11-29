@@ -18,7 +18,7 @@ function Splash() {
   return (
     <div className="grid min-h-screen place-items-center bg-background">
       <div className="rounded-[2rem] border border-white/10 bg-card/70 p-2 shadow-2xl shadow-primary/20">
-        <img src="/mealpha.svg" alt="MeAlpha Pro" className="h-24 w-24 rounded-[1.65rem] object-contain" />
+        <img src="/mealpha-brand.webp" alt="MeAlpha Pro" className="h-24 w-24 rounded-[1.65rem] object-contain" />
       </div>
     </div>
   );

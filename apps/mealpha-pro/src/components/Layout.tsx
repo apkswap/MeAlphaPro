@@ -317,7 +317,7 @@ export default function Layout() {
         >
           <div className={cn('mb-4 flex min-h-14 items-center gap-1', sidebarExpanded ? 'justify-between' : 'justify-center')}>
             <NavLink to="/" title="MeAlpha" className={cn('flex min-w-0 items-center rounded-2xl transition-colors hover:bg-white/5', sidebarExpanded ? 'flex-1 justify-start gap-2 px-1 py-1' : 'h-14 w-14 min-w-14 shrink-0 justify-center')}>
-              <img src="/mealpha.svg" alt="MeAlpha" className="h-14 w-14 min-w-14 shrink-0 rounded-2xl object-contain" />
+              <img src="/mealpha-brand.webp" alt="MeAlpha" className="h-14 w-14 min-w-14 shrink-0 rounded-2xl object-contain" />
               {sidebarExpanded && <div className="min-w-0 whitespace-nowrap">
                 <div className="text-[15px] font-black tracking-tight text-white">MeAlpha Pro</div>
                 <div className="mt-0.5 text-[8px] font-bold tracking-[.16em] text-sky-200/60">PLAN • MANAGE • ACHIEVE</div>
@@ -377,7 +377,7 @@ export default function Layout() {
         <header className="app-topbar sticky top-0 z-40 flex h-[calc(68px+env(safe-area-inset-top))] min-w-0 items-center justify-between gap-1 border-b bg-background/85 px-2.5 pt-[env(safe-area-inset-top)] backdrop-blur-2xl sm:h-[76px] sm:px-5 sm:pt-0 md:px-9">
           <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-3">
             <button type="button" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border/70 bg-card/70 shadow-sm backdrop-blur-xl md:hidden" ref={mobileMenuTriggerRef} onClick={() => setMobileMenu(v => !v)} aria-label={mobileMenu ? (fa ? 'بستن منو' : 'Close menu') : (fa ? 'بازکردن منو' : 'Open menu')} aria-expanded={mobileMenu} aria-controls="mealpha-mobile-menu" title={mobileMenu ? (fa ? 'بستن منو' : 'Close menu') : (fa ? 'بازکردن منو' : 'Open menu')}>{mobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}</button>
-            <div className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-black sm:text-[12px] md:hidden"><img src="/mealpha.svg" alt="" className="h-9 w-9 shrink-0 rounded-xl object-contain shadow-lg shadow-primary/20" />MeAlpha Pro</div>
+            <div className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-black sm:text-[12px] md:hidden"><img src="/mealpha-brand.webp" alt="" className="h-9 w-9 shrink-0 rounded-xl object-contain shadow-lg shadow-primary/20" />MeAlpha Pro</div>
             <div className="hidden min-w-0 truncate text-xs text-muted-foreground lg:block">{fa ? 'فضای شخصی شما' : 'Your personal workspace'} <span className="mx-2 opacity-40">/</span><span className="font-semibold text-foreground">{currentNav ? (fa ? currentNav.labelFa || t(currentNav.k) : currentNav.labelEn || t(currentNav.k)) : t('dashboard')}</span></div>
           </div>
           <div className="hidden shrink-0 items-center gap-1 md:flex">
