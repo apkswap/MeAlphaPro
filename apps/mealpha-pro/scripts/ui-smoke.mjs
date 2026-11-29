@@ -507,16 +507,16 @@ for (const viewport of viewports) {
     } else failures.push(`${viewport.name}: dedicated profile save button is missing`);
   } else failures.push(`${viewport.name}: profile name field is missing`);
   if (!(await page.getByText('راهنمای کامل راه‌اندازی Dropbox').count())) failures.push(`${viewport.name}: Dropbox setup guide is missing`);
-  const brandImage = page.locator('img[src="/mealpha.svg"]:visible').first();
-  if (!(await brandImage.count())) failures.push(`${viewport.name}: visible brand image is missing`);
+  const brandImage = page.locator('img[src="/mealpha-brand.webp"]:visible, img[src="/mealpha-logo-lockup.webp"]:visible').first();
+  if (!(await brandImage.count())) failures.push(`${viewport.name}: visible approved brand image is missing`);
   else {
     const brandMetrics = await brandImage.evaluate(img => {
       const box = img.getBoundingClientRect();
-      return { loaded: img.complete && img.naturalWidth > 0, width: box.width, height: box.height, fit: getComputedStyle(img).objectFit };
+      return { loaded: img.complete && img.naturalWidth > 0, width: box.width, height: box.height, fit: getComputedStyle(img).objectFit, alt: img.alt };
     });
     const expectedLogoSize = viewport.width >= 768 ? 56 : 36;
-    if (!brandMetrics.loaded || brandMetrics.width < expectedLogoSize - 1 || brandMetrics.height < expectedLogoSize - 1 || brandMetrics.fit !== 'contain') {
-      failures.push(`${viewport.name}: brand mark is missing, undersized or cropped ${JSON.stringify(brandMetrics)}`);
+    if (!brandMetrics.loaded || brandMetrics.width < expectedLogoSize - 1 || brandMetrics.height < expectedLogoSize - 1 || brandMetrics.fit !== 'contain' || !brandMetrics.alt.includes('MeAlpha Pro')) {
+      failures.push(`${viewport.name}: approved brand mark is missing, undersized, incorrectly labelled or cropped ${JSON.stringify(brandMetrics)}`);
     }
   }
   await page.goto('http://127.0.0.1:8080/goals', { waitUntil: 'networkidle' });

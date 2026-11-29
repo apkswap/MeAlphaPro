@@ -17,9 +17,7 @@ import Workspace from './pages/Workspace';
 function Splash() {
   return (
     <div className="grid min-h-screen place-items-center bg-background">
-      <div className="rounded-[2rem] border border-white/10 bg-card/70 p-2 shadow-2xl shadow-primary/20">
-        <img src="/mealpha-brand.webp" alt="MeAlpha Pro" className="h-24 w-24 rounded-[1.65rem] object-contain" />
-      </div>
+      <img src="/mealpha-logo-lockup.webp" alt="MeAlpha Pro brand logo" data-testid="brand-logo" className="h-auto max-h-40 w-[min(82vw,22rem)] object-contain" />
     </div>
   );
 }
