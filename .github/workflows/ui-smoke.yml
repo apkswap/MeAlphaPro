@@ -40,8 +40,10 @@ jobs:
           node-version: "22.14.0"
       - name: Install project dependencies
         run: npm ci --no-audit --no-fund
-      - name: Install Playwright
-        run: npm install --no-save --no-audit --no-fund playwright
+      - name: Install Playwright and vector icon renderer
+        run: npm install --no-save --no-audit --no-fund playwright sharp
+      - name: Generate and verify web brand assets
+        run: node apps/mealpha-pro/scripts/generate-brand-assets.mjs --web --verify
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Start application

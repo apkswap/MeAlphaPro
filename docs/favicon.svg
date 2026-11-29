@@ -1,69 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
-  <title id="title">MeAlpha Pro</title>
-  <desc id="desc">A luminous blue-to-orange infinity and alpha ribbon with a rising arrow and analytics bars on a deep navy glass background.</desc>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">MeAlpha Pro app icon</title>
+  <desc id="desc">The approved luminous blue and orange infinity-alpha mark with an upward arrow on a deep navy background.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#102b4b"/><stop offset=".48" stop-color="#07182d"/><stop offset="1" stop-color="#040d1b"/>
-    </linearGradient>
-    <radialGradient id="blueGlow" cx="30%" cy="36%" r="62%">
-      <stop stop-color="#168ee8" stop-opacity=".48"/><stop offset="1" stop-color="#168ee8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orangeGlow" cx="82%" cy="65%" r="48%">
-      <stop stop-color="#ff7a32" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a32" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ribbon" x1=".08" y1=".18" x2=".92" y2=".82">
-      <stop stop-color="#5be4ff"/><stop offset=".24" stop-color="#218fe9"/><stop offset=".48" stop-color="#6b8dff"/><stop offset=".72" stop-color="#ff9a45"/><stop offset="1" stop-color="#ff6338"/>
-    </linearGradient>
-    <linearGradient id="arrow" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#35b8ff"/><stop offset=".55" stop-color="#ff9a42"/><stop offset="1" stop-color="#ffd18a"/>
-    </linearGradient>
-    <linearGradient id="bars" x1="0" y1="1" x2="0" y2="0">
-      <stop stop-color="#167ed1"/><stop offset=".55" stop-color="#4dcfff"/><stop offset="1" stop-color="#ffae62"/>
-    </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#8cecff" stop-opacity=".8"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ff9b55" stop-opacity=".65"/>
-    </linearGradient>
-    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
-    <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="blur"/>
-      <feOffset dy="16" result="offset"/>
-      <feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="tile"><rect x="18" y="18" width="988" height="988" rx="226"/></clipPath>
+    <linearGradient id="iconBackground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b4b"/><stop offset=".48" stop-color="#07182d"/><stop offset="1" stop-color="#040d1b"/></linearGradient>
+    <radialGradient id="iconBlueGlow" cx=".25" cy=".34" r=".62"><stop stop-color="#168ee8" stop-opacity=".38"/><stop offset="1" stop-color="#168ee8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="iconOrangeGlow" cx=".82" cy=".68" r=".48"><stop stop-color="#ff7a32" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a32" stop-opacity="0"/></radialGradient>
+    <linearGradient id="iconRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cecff" stop-opacity=".72"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ff9b55" stop-opacity=".58"/></linearGradient>
   </defs>
-  <rect x="18" y="18" width="988" height="988" rx="226" fill="url(#bg)"/>
-  <g clip-path="url(#tile)">
-    <rect x="18" y="18" width="988" height="988" fill="url(#blueGlow)"/>
-    <rect x="18" y="18" width="988" height="988" fill="url(#orangeGlow)"/>
-    <g opacity=".18" stroke="#91c8f2" stroke-width="2">
-      <path d="M120 240H904M120 340H904M120 440H904M120 540H904M120 640H904M120 740H904"/>
-      <path d="M240 120V904M340 120V904M440 120V904M540 120V904M640 120V904M740 120V904"/>
-    </g>
-    <ellipse cx="512" cy="522" rx="370" ry="322" fill="none" stroke="#55c9ff" stroke-opacity=".16" stroke-width="4"/>
-    <ellipse cx="512" cy="522" rx="410" ry="360" fill="none" stroke="#ff9b52" stroke-opacity=".11" stroke-width="3" transform="rotate(-18 512 522)"/>
-    <g opacity=".86">
-      <rect x="682" y="600" width="62" height="150" rx="18" fill="url(#bars)"/>
-      <rect x="766" y="510" width="62" height="240" rx="18" fill="url(#bars)"/>
-      <rect x="850" y="416" width="62" height="334" rx="18" fill="url(#bars)"/>
-    </g>
-    <path d="M154 548 C250 350 392 350 512 512 C632 674 774 674 870 476 C774 674 632 674 512 512 C392 350 250 350 154 548"
-      fill="none" stroke="#061426" stroke-width="108" stroke-linecap="round" stroke-linejoin="round" opacity=".8" transform="translate(0 20)"/>
-    <path d="M154 548 C250 350 392 350 512 512 C632 674 774 674 870 476 C774 674 632 674 512 512 C392 350 250 350 154 548"
-      fill="none" stroke="url(#ribbon)" stroke-width="82" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
-    <path d="M154 548 C250 350 392 350 512 512 C632 674 774 674 870 476"
-      fill="none" stroke="#e8fbff" stroke-opacity=".58" stroke-width="10" stroke-linecap="round"/>
-    <path d="M210 760 C380 712 536 620 680 474 C738 415 786 354 836 286"
-      fill="none" stroke="#07182b" stroke-width="42" stroke-linecap="round" opacity=".65" transform="translate(0 12)"/>
-    <path d="M210 748 C380 700 536 608 680 462 C738 403 786 342 836 274"
-      fill="none" stroke="url(#arrow)" stroke-width="25" stroke-linecap="round"/>
-    <path d="M786 264 870 224 854 318 832 290 804 310Z" fill="url(#arrow)" stroke="#ffe0bd" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M245 310 334 254" fill="none" stroke="#9deaff" stroke-width="8" stroke-linecap="round" opacity=".65"/>
-    <circle cx="244" cy="310" r="13" fill="#b9f4ff"/>
-    <circle cx="244" cy="310" r="28" fill="#38bfff" opacity=".24" filter="url(#glow)"/>
+  <rect width="1024" height="1024" fill="url(#iconBackground)"/>
+  <rect width="1024" height="1024" fill="url(#iconBlueGlow)"/>
+  <rect width="1024" height="1024" fill="url(#iconOrangeGlow)"/>
+  <g opacity=".12" stroke="#91c8f2" stroke-width="2"><path d="M96 256H928M96 384H928M96 512H928M96 640H928M96 768H928"/><path d="M256 96V928M384 96V928M512 96V928M640 96V928M768 96V928"/></g>
+  <ellipse cx="512" cy="512" rx="430" ry="390" fill="none" stroke="#65cfff" stroke-opacity=".13" stroke-width="4"/>
+  <svg x="72" y="72" width="880" height="880" viewBox="0 0 768 542" preserveAspectRatio="xMidYMid meet">
+
+  <defs>
+    <linearGradient id="blue" x1="110" y1="145" x2="590" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46F0FF"/><stop offset=".24" stop-color="#087EFF"/><stop offset=".56" stop-color="#063DD0"/><stop offset=".82" stop-color="#071C72"/><stop offset="1" stop-color="#28CFFF"/>
+    </linearGradient>
+    <linearGradient id="blue-highlight" x1="180" y1="176" x2="523" y2="386" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7FFFF" stop-opacity=".92"/><stop offset=".35" stop-color="#63EFFF" stop-opacity=".68"/><stop offset=".72" stop-color="#4BA4FF" stop-opacity=".12"/><stop offset="1" stop-color="#9CEBFF" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="312" y1="365" x2="672" y2="67" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D92B09"/><stop offset=".25" stop-color="#FF7200"/><stop offset=".55" stop-color="#FFB000"/><stop offset=".82" stop-color="#FFE94D"/><stop offset="1" stop-color="#FF8B00"/>
+    </linearGradient>
+    <linearGradient id="orange-highlight" x1="392" y1="290" x2="665" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF6C20" stop-opacity=".18"/><stop offset=".45" stop-color="#FFF5A4" stop-opacity=".82"/><stop offset="1" stop-color="#FFF7B0"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="613" y1="135" x2="699" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9000"/><stop offset=".56" stop-color="#FFD02B"/><stop offset="1" stop-color="#FFF56B"/>
+    </linearGradient>
+    <filter id="depth" x="20" y="0" width="740" height="540" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#depth)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 278 C112 184 211 143 290 198 L482 335 C561 392 668 351 676 272 C684 193 609 148 541 185 C466 226 378 340 291 382 C208 424 112 365 112 278 Z" stroke="#061544" stroke-width="112" opacity=".8"/>
+    <path d="M112 278 C112 184 211 143 290 198 L482 335 C561 392 668 351 676 272 C684 193 609 148 541 185 C466 226 378 340 291 382 C208 424 112 365 112 278 Z" stroke="url(#blue)" stroke-width="86"/>
+    <path d="M145 220 C177 164 236 165 286 201 L472 335 C533 379 595 369 636 333" stroke="url(#blue-highlight)" stroke-width="17" opacity=".88"/>
+    <path d="M295 365 C383 292 449 216 516 160 C560 123 602 96 654 79" stroke="#7C2606" stroke-width="104" opacity=".45"/>
+    <path d="M295 365 C383 292 449 216 516 160 C560 123 602 96 654 79" stroke="url(#orange)" stroke-width="78"/>
+    <path d="M337 331 C411 269 476 198 536 151 C578 118 611 99 648 84" stroke="url(#orange-highlight)" stroke-width="14" opacity=".9"/>
+    <path d="M592 65 L718 17 L682 153 L649 111 C628 129 610 147 590 166 L548 121 C563 101 578 83 592 65 Z" fill="url(#arrow)" stroke="#B83B05" stroke-width="7"/>
+    <path d="M599 73 L700 34 L674 126" stroke="#FFF5A8" stroke-width="8" opacity=".88"/>
   </g>
-  <rect x="18" y="18" width="988" height="988" rx="226" fill="none" stroke="url(#rim)" stroke-width="5"/>
-  <rect x="31" y="31" width="962" height="962" rx="212" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="3"/>
+
+  </svg>
+  <rect x="20" y="20" width="984" height="984" rx="218" fill="none" stroke="url(#iconRim)" stroke-width="5"/>
+  <rect x="34" y="34" width="956" height="956" rx="204" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="3"/>
 </svg>

@@ -47,8 +47,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Install vector icon renderer
         run: npm install --no-save --package-lock=false --workspaces=false sharp
-      - name: Generate multi-resolution Windows application icon
-        run: node apps/mealpha-pro/scripts/generate-brand-assets.mjs --windows
+      - name: Generate canonical Windows and web brand assets
+        run: node apps/mealpha-pro/scripts/generate-brand-assets.mjs --windows --web --verify
       - name: Build Windows installer
         run: npm run desktop:build --workspace apps/mealpha-pro
       - name: Smoke-test packaged Windows application

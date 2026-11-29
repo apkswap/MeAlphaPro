@@ -318,8 +318,14 @@ export default function Layout() {
           <div className={cn('mb-4 flex min-h-14 items-center gap-1', sidebarExpanded ? 'justify-between' : 'justify-center')}>
             <NavLink to="/" title="MeAlpha" className={cn('flex min-w-0 items-center rounded-2xl transition-colors hover:bg-white/5', sidebarExpanded ? 'flex-1 justify-start gap-2 px-1 py-1' : 'h-14 w-14 min-w-14 shrink-0 justify-center')}>
               {sidebarExpanded
-                ? <img src="/mealpha-brand.svg" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-14 w-20 min-w-20 shrink-0 object-contain" />
-                : <img src="/mealpha-brand.svg" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-12 w-14 min-w-14 shrink-0 object-contain" />}
+                ? <span className="flex min-w-0 flex-1 items-center gap-2">
+                    <img src="/mealpha-brand.svg" alt="MeAlpha Pro" data-testid="brand-logo" className="h-12 w-[68px] min-w-[68px] shrink-0 object-contain" />
+                    <span className="min-w-0 leading-none">
+                      <span className="block truncate text-[15px] font-black tracking-tight text-white">MeAlpha <span className="text-amber-300">Pro</span></span>
+                      <span className="mt-1.5 block truncate text-[8px] font-bold tracking-[.13em] text-sky-100/55">PLAN · MANAGE · ACHIEVE</span>
+                    </span>
+                  </span>
+                : <img src="/mealpha-brand.svg" alt="MeAlpha Pro" data-testid="brand-logo" className="h-12 w-14 min-w-14 shrink-0 object-contain" />}
             </NavLink>
             {sidebarExpanded && <button type="button" onClick={() => setSidebarPinned(value => !value)} aria-label={sidebarPinned ? (fa ? 'جمع‌کردن نوار کناری' : 'Unpin sidebar') : (fa ? 'ثابت‌کردن نوار کناری' : 'Pin sidebar')} aria-expanded={sidebarExpanded}
               title={sidebarPinned ? (fa ? 'جمع‌کردن پنل' : 'Collapse sidebar') : (fa ? 'ثابت‌کردن پنل' : 'Pin sidebar')}
@@ -375,7 +381,10 @@ export default function Layout() {
         <header className="app-topbar sticky top-0 z-40 flex h-[calc(68px+env(safe-area-inset-top))] min-w-0 items-center justify-between gap-1 border-b bg-background/85 px-2.5 pt-[env(safe-area-inset-top)] backdrop-blur-2xl sm:h-[76px] sm:px-5 sm:pt-0 md:px-9">
           <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-3">
             <button type="button" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border/70 bg-card/70 shadow-sm backdrop-blur-xl md:hidden" ref={mobileMenuTriggerRef} onClick={() => setMobileMenu(v => !v)} aria-label={mobileMenu ? (fa ? 'بستن منو' : 'Close menu') : (fa ? 'بازکردن منو' : 'Open menu')} aria-expanded={mobileMenu} aria-controls="mealpha-mobile-menu" title={mobileMenu ? (fa ? 'بستن منو' : 'Close menu') : (fa ? 'بازکردن منو' : 'Open menu')}>{mobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}</button>
-            <div className="flex shrink-0 items-center md:hidden"><img src="/mealpha-brand.svg" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-10 w-12 object-contain" /></div>
+            <div className="flex shrink-0 items-center gap-1.5 md:hidden">
+              <img src="/mealpha-brand.svg" alt="MeAlpha Pro" data-testid="brand-logo" className="h-9 w-[50px] object-contain" />
+              <span className="whitespace-nowrap text-[11px] font-black tracking-tight text-foreground">MeAlpha <span className="text-primary">Pro</span></span>
+            </div>
             <div className="hidden min-w-0 truncate text-xs text-muted-foreground lg:block">{fa ? 'فضای شخصی شما' : 'Your personal workspace'} <span className="mx-2 opacity-40">/</span><span className="font-semibold text-foreground">{currentNav ? (fa ? currentNav.labelFa || t(currentNav.k) : currentNav.labelEn || t(currentNav.k)) : t('dashboard')}</span></div>
           </div>
           <div className="hidden shrink-0 items-center gap-1 md:flex">

@@ -71,9 +71,7 @@ jobs:
               path.write_text(xml)
           PY
       - name: Generate Android launcher icons
-        run: |
-          python3 -m pip install --user --break-system-packages Pillow
-          python3 apps/mealpha-pro/scripts/generate-android-icons.py
+        run: node apps/mealpha-pro/scripts/generate-brand-assets.mjs --android --verify
       - name: Build debug APK
         working-directory: apps/mealpha-pro/android
         run: chmod +x ./gradlew && ./gradlew --no-daemon clean assembleDebug
