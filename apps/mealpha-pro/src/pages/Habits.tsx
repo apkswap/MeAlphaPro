@@ -42,10 +42,12 @@ export default function Habits() {
   const today = todayISO();
   const activeHabits = data!.habits.filter((h) => !h.archived);
   const visibleHabits = data!.habits.filter((h) => showArchived || !h.archived);
-  const weekDays = useMemo(() => Array.from({ length: 7 }, (_, i) => {
-    const date = new Date(); date.setHours(0, 0, 0, 0); date.setDate(date.getDate() - (6 - i));
-    return date;
-  }), [today]);
+  const weekDays = useMemo(() => {
+    const base = new Date(); base.setHours(0, 0, 0, 0);
+    const offset = fa ? (base.getDay() + 1) % 7 : base.getDay();
+    const start = new Date(base); start.setDate(base.getDate() - offset);
+    return Array.from({ length: 7 }, (_, i) => { const date = new Date(start); date.setDate(start.getDate() + i); return date; });
+  }, [today, fa]);
   const weekLabels = fa ? ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
   const monthStart = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1);
   const calendarStart = new Date(monthStart); calendarStart.setDate(1 - (fa ? (calendarMonth.getDay() + 1) % 7 : calendarMonth.getDay()));
@@ -91,7 +93,7 @@ export default function Habits() {
               </div>
               <div className="mt-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 text-[11px]"><span className="flex items-center gap-1 text-orange-500"><Flame className="h-3.5 w-3.5" /><b>{fmtNum(L, s.current)}</b><span className="text-muted-foreground">{t('streak')}</span></span><span className="text-muted-foreground">{t('best')}: <b className="text-foreground">{fmtNum(L, s.best)}</b></span></div>
-                <span className="text-[10px] font-semibold text-muted-foreground">{fmtNum(L, weeklyDone)}/۷ {fa ? 'این هفته' : 'this week'}</span>
+                <span className="text-[10px] font-semibold text-muted-foreground">{fmtNum(L, weeklyDone)}/7 {fa ? 'این هفته' : 'this week'}</span>
               </div>
               <div className="mt-3 grid grid-cols-7 gap-1.5">
                 {weekDays.map((date, index) => {
