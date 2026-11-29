@@ -43,6 +43,8 @@ export default function Dashboard() {
   const nw = netWorth(d.assets, d.liabilities, settings, d.transactions);
   const goals = d.goals.map((g) => ({ g, i: goalInfo(g) })).filter((x) => x.i.status !== 'Completed');
   const habits = d.habits.filter((h) => !h.archived);
+  const doneHabits = habits.filter((h) => habitStats(h, d.habitLogs).doneToday).length;
+  const atRisk = goals.filter(({ i }) => i.status === 'At Risk' || i.status === 'Delayed');
   const { toggle, busy } = useHabitToggle();
   const chart = [5, 4, 3, 2, 1, 0].map((o) => { const x = monthFinance(d.transactions, settings, o); return { name: x.label.slice(2), [t('income')]: x.income, [t('expense')]: x.expense, complete: x.complete }; });
   const moneyTooltip = ({ active, payload, label }: any) => showMoney && active && payload?.length ? (
@@ -95,7 +97,7 @@ export default function Dashboard() {
           </div>
           <div className="mt-4 rounded-2xl border bg-background/60 p-3">
             <div className="mb-2 flex items-center justify-between text-xs"><span className="font-semibold">{fa ? 'اهداف در معرض ریسک' : 'Goals needing attention'}</span><span className="font-bold text-amber-500">{fmtNum(L,atRisk.length)}</span></div>
-            {goals.length ? <div className="space-y-2">{goals.slice(0,3).map(({g,i})=><div key={g.id}><div className="mb-1 flex justify-between gap-2 text-[10px]"><span className="truncate">{g.title}</span><span className="text-muted-foreground">{fmtNum(L,i.progress*100)}%</span></div><Bar value={i.progress} /></div>)}</div> : <p className="text-xs text-muted-foreground">{t('empty')}</p>}
+            {goals.length ? <div className="space-y-2">{goals.slice(0,3).map(({g,i})=><div key={g.id}><div className="mb-1 flex justify-between gap-2 text-[10px]"><span className="truncate">{g.title}</span><span className="text-muted-foreground">{i.progress == null ? (fa ? 'کیفی' : 'Qualitative') : fmtNum(L,i.progress*100)+'%'}</span></div>{i.progress == null ? <span className="text-[10px] text-muted-foreground">{fa ? 'هدف کیفی' : 'Qualitative goal'}</span> : <Bar value={i.progress} />}</div>)}</div> : <p className="text-xs text-muted-foreground">{t('empty')}</p>}
           </div>
         </Panel>
       </div>
@@ -136,7 +138,7 @@ export default function Dashboard() {
           {habits.length === 0 ? <div className="grid min-h-28 place-items-center text-sm text-muted-foreground">{t('empty')}</div> : <ul className="space-y-3">{habits.slice(0,6).map(h => { const s=habitStats(h,d.habitLogs); return <li key={h.id} className="flex items-center gap-3 text-sm"><button type="button" disabled={busy===h.id} onClick={()=>toggle(h)} aria-label={s.doneToday ? (fa ? 'لغو انجام امروز ' + h.name : 'Undo today for ' + h.name) : (fa ? 'ثبت انجام امروز ' + h.name : 'Mark done today for ' + h.name)} title={s.doneToday ? (fa ? 'انجام‌شده امروز' : 'Completed today') : (fa ? 'ثبت انجام امروز' : 'Mark done today')} className={cn('grid h-7 w-7 place-items-center rounded-lg border transition-colors',s.doneToday?'border-emerald-500 bg-emerald-500 text-white':'hover:border-primary')}><Check className="h-4 w-4" /></button><span className="min-w-0 flex-1 truncate">{h.name}</span><span className="flex items-center gap-1 text-xs text-muted-foreground"><Flame className="h-3.5 w-3.5 text-orange-500" />{fmtNum(L,s.current)}</span></li>})}</ul>}
         </Panel>
         <Panel title={t('goals')} action={<Link to="/goals" className="text-xs font-semibold text-primary">{fa ? 'همه اهداف' : 'All goals'} ↗</Link>}>
-          {goals.length === 0 ? <div className="grid min-h-28 place-items-center text-sm text-muted-foreground">{t('empty')}</div> : <ul className="space-y-4">{goals.slice(0,5).map(({g,i})=><li key={g.id} className="space-y-2"><div className="flex items-center justify-between gap-2 text-xs"><span className="truncate font-semibold">{g.title}</span><StatusPill status={i.status} label={t(statusKey[i.status])} /></div><Bar value={i.progress} /></li>)}</ul>}
+          {goals.length === 0 ? <div className="grid min-h-28 place-items-center text-sm text-muted-foreground">{t('empty')}</div> : <ul className="space-y-4">{goals.slice(0,5).map(({g,i})=><li key={g.id} className="space-y-2"><div className="flex items-center justify-between gap-2 text-xs"><span className="truncate font-semibold">{g.title}</span><StatusPill status={i.status} label={t(statusKey[i.status])} /></div>{i.progress == null ? <div className="text-[10px] text-muted-foreground">{fa ? 'هدف کیفی بدون درصد عددی' : 'Qualitative goal · no numeric target'}</div> : <Bar value={i.progress} />}</li>)}</ul>}
         </Panel>
       </div>
 
