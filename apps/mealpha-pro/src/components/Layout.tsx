@@ -309,7 +309,7 @@ export default function Layout() {
         <div
           className={cn('mealpha-sidebar-panel absolute inset-y-4 start-3 z-50 flex flex-col rounded-[30px] border py-3 text-white shadow-2xl transition-[width] duration-300 ease-out', sidebarExpanded ? 'w-[232px] px-2.5' : 'w-[68px] px-1.5')}
           onMouseEnter={() => setSidebarHovered(true)}
-          onMouseLeave={() => setSidebarHovered(false)}
+          onMouseLeave={() => { setSidebarHovered(false); setSidebarFocused(false); }}
           onFocusCapture={() => setSidebarFocused(true)}
           onBlurCapture={event => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSidebarFocused(false);
