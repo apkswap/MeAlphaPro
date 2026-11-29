@@ -127,6 +127,24 @@ for (const viewport of viewports) {
   page.on('console', message => { if (message.type() === 'error') failures.push(`${viewport.name} console: ${message.text()}`); });
   await page.goto('http://127.0.0.1:8080/', { waitUntil: 'networkidle' });
   await page.locator('h1').first().waitFor({ timeout: 20000 });
+  const brandAssetMetrics = await page.evaluate(async () => {
+    const image = new Image();
+    image.src = '/mealpha-brand.webp';
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas context is unavailable for brand asset validation');
+    context.drawImage(image, 0, 0);
+    const corners = [[0, 0], [canvas.width - 1, 0], [0, canvas.height - 1], [canvas.width - 1, canvas.height - 1]];
+    const alpha = corners.map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]);
+    return { width: image.naturalWidth, height: image.naturalHeight, alpha };
+  });
+  if (brandAssetMetrics.width < 512 || brandAssetMetrics.width / brandAssetMetrics.height < 1.3 ||
+      brandAssetMetrics.alpha.some(value => value !== 0)) {
+    failures.push(viewport.name + ': brand mark must be high-resolution, text-free landscape artwork with transparent corners ' + JSON.stringify(brandAssetMetrics));
+  }
   if (viewport.name === 'desktop' || viewport.name === 'mobile' || viewport.name === 'small-mobile') {
     await page.screenshot({ path: `ui-${viewport.name}.png`, fullPage: true });
   }
@@ -169,6 +187,17 @@ for (const viewport of viewports) {
             await page.waitForTimeout(350);
             const sidebarWidth = await sidebar.evaluate(el => el.getBoundingClientRect().width);
             if (sidebarWidth > 236) failures.push(`${viewport.name}: expanded desktop sidebar is too wide (${sidebarWidth}px)`);
+            const expandedGeometry = await page.evaluate(() => {
+              const aside = document.querySelector('aside[aria-label="Primary navigation"], aside[aria-label="ناوبری اصلی"]');
+              const main = document.querySelector('.mealpha-layout-main');
+              if (!aside || !main) return null;
+              const a = aside.getBoundingClientRect();
+              const m = main.getBoundingClientRect();
+              return { asideWidth: a.width, overlap: Math.max(0, Math.min(a.right, m.right) - Math.max(a.left, m.left)) };
+            });
+            if (!expandedGeometry || expandedGeometry.asideWidth < 250 || expandedGeometry.overlap > 1) {
+              failures.push(viewport.name + ': expanded sidebar overlaps adjacent tabs or does not reserve its width ' + JSON.stringify(expandedGeometry));
+            }
             if (await page.locator('.mealpha-contextual-rail').count()) failures.push(`${viewport.name}: unwanted adjacent white contextual rail is still rendered`);
             const financeGroup = page.getByRole('button', { name: /مدیریت مالی|Financial management/ });
             if (!(await financeGroup.count())) failures.push(`${viewport.name}: finance parent navigation is missing`);
@@ -177,12 +206,23 @@ for (const viewport of viewports) {
               for (const label of [/تراکنش‌ها|Transactions/, /دارایی‌ها|Assets/, /بدهی‌ها|Liabilities/]) {
                 if (!(await page.getByRole('link', { name: label }).count())) failures.push(`${viewport.name}: finance subtask ${label} is missing`);
               }
-              await page.mouse.move(viewport.width - 20, viewport.height - 20);
+              await page.mouse.move(20, viewport.height - 20);
               await sidebar.locator('a').first().focus();
               await page.waitForFunction(() => document.querySelector('.mealpha-sidebar-panel')?.getBoundingClientRect().width > 200, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: keyboard focus did not expand desktop navigation`));
               await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
-              await page.mouse.move(viewport.width - 20, viewport.height - 20);
+              await page.mouse.move(20, viewport.height - 20);
               await page.waitForFunction(() => document.querySelector('.mealpha-sidebar-panel')?.getBoundingClientRect().width < 100, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: desktop navigation did not collapse after focus left`));
+              const collapsedGeometry = await page.evaluate(() => {
+                const aside = document.querySelector('aside[aria-label="Primary navigation"], aside[aria-label="ناوبری اصلی"]');
+                const main = document.querySelector('.mealpha-layout-main');
+                if (!aside || !main) return null;
+                const a = aside.getBoundingClientRect();
+                const m = main.getBoundingClientRect();
+                return { asideWidth: a.width, overlap: Math.max(0, Math.min(a.right, m.right) - Math.max(a.left, m.left)) };
+              });
+              if (!collapsedGeometry || collapsedGeometry.asideWidth > 100 || collapsedGeometry.overlap > 1) {
+                failures.push(viewport.name + ': sidebar did not return to compact position without covering adjacent tabs ' + JSON.stringify(collapsedGeometry));
+              }
             }
           }
         }

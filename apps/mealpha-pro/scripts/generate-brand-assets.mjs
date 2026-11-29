@@ -13,9 +13,17 @@ const BRAND_IMAGE = path.join(ROOT, 'public', 'mealpha-brand.webp');
 const source = await fs.readFile(BRAND_IMAGE);
 const target = process.argv[2] || 'all';
 
-async function render(size) {
-  return sharp(source)
-    .resize(size, size, { fit: 'contain', background: { r: 4, g: 10, b: 34, alpha: 1 } })
+async function render(size, padding = 0) {
+  const innerSize = Math.max(1, Math.round(size * (1 - padding * 2)));
+  const inset = Math.floor((size - innerSize) / 2);
+  const mark = await sharp(source)
+    .resize(innerSize, innerSize, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+  return sharp({
+    create: { width: size, height: size, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  })
+    .composite([{ input: mark, left: inset, top: inset }])
     .png({ compressionLevel: 9, adaptiveFiltering: true })
     .toBuffer();
 }
@@ -57,14 +65,14 @@ async function generateAndroid() {
   }
   const xxxhdpi = path.join(resources, 'mipmap-xxxhdpi');
   await fs.mkdir(xxxhdpi, { recursive: true });
-  await fs.writeFile(path.join(xxxhdpi, 'ic_launcher_foreground.png'), await render(432));
+  await fs.writeFile(path.join(xxxhdpi, 'ic_launcher_foreground.png'), await render(432, 0.06));
 
   const drawable = path.join(resources, 'drawable');
   await fs.mkdir(drawable, { recursive: true });
   await fs.writeFile(
     path.join(drawable, 'ic_launcher_background.xml'),
     '<?xml version="1.0" encoding="utf-8"?>\n' +
-    '<color xmlns:android="http://schemas.android.com/apk/res/android" android:color="#07182d" />\n',
+    '<color xmlns:android="http://schemas.android.com/apk/res/android" android:color="#00000000" />\n',
   );
   const adaptive = path.join(resources, 'mipmap-anydpi-v26');
   await fs.mkdir(adaptive, { recursive: true });

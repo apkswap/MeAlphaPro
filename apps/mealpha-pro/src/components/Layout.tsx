@@ -260,7 +260,7 @@ export default function Layout() {
           </NavLink>
         ))}
         {group.id === 'manage' && <div className="space-y-1">
-          <button type="button" aria-expanded={sidebarExpanded && financeOpen} title={fa ? 'مدیریت مالی' : 'Financial management'} onClick={() => { setSidebarPinned(true); setFinanceOpen(value => !value); }}
+          <button type="button" aria-expanded={sidebarExpanded && financeOpen} title={fa ? 'مدیریت مالی' : 'Financial management'} onClick={() => setFinanceOpen(value => !value)}
             className={cn('group flex min-h-11 w-full items-center gap-3 rounded-2xl text-start text-[13px] font-semibold transition-all duration-200', sidebarExpanded ? 'justify-start px-3' : 'justify-center px-0', financeActive ? 'bg-white/12 text-white ring-1 ring-white/10' : 'text-slate-200/75 hover:bg-white/10 hover:text-white')}>
             <Wallet className="h-[18px] w-[18px] shrink-0" />
             <span className={cn('min-w-0 flex-1 truncate', sidebarExpanded ? 'block' : 'sr-only')}>{fa ? 'مدیریت مالی' : 'Financial management'}</span>
@@ -305,7 +305,7 @@ export default function Layout() {
   };
   return (
     <div className="mealpha-app-shell min-h-screen bg-background text-foreground md:flex">
-      <aside className="relative z-50 hidden h-screen w-[88px] shrink-0 md:sticky md:top-0 md:block" aria-label={fa ? 'ناوبری اصلی' : 'Primary navigation'}>
+      <aside className={cn('relative z-50 hidden h-screen w-[88px] shrink-0 md:sticky md:top-0 md:block transition-[width] duration-300 ease-out', sidebarExpanded ? 'md:w-[256px]' : 'md:w-[88px]')} aria-label={fa ? 'ناوبری اصلی' : 'Primary navigation'}>
         <div
           className={cn('mealpha-sidebar-panel absolute inset-y-4 start-3 z-50 flex flex-col rounded-[30px] border py-3 text-white shadow-2xl transition-[width] duration-300 ease-out', sidebarExpanded ? 'w-[232px] px-2.5' : 'w-[68px] px-1.5')}
           onMouseEnter={() => setSidebarHovered(true)}
@@ -318,8 +318,8 @@ export default function Layout() {
           <div className={cn('mb-4 flex min-h-14 items-center gap-1', sidebarExpanded ? 'justify-between' : 'justify-center')}>
             <NavLink to="/" title="MeAlpha" className={cn('flex min-w-0 items-center rounded-2xl transition-colors hover:bg-white/5', sidebarExpanded ? 'flex-1 justify-start gap-2 px-1 py-1' : 'h-14 w-14 min-w-14 shrink-0 justify-center')}>
               {sidebarExpanded
-                ? <img src="/mealpha-brand.webp" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-16 w-16 min-w-16 shrink-0 object-contain" />
-                : <img src="/mealpha-brand.webp" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-14 w-14 min-w-14 shrink-0 object-contain" />}
+                ? <img src="/mealpha-brand.webp" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-14 w-20 min-w-20 shrink-0 object-contain" />
+                : <img src="/mealpha-brand.webp" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-12 w-14 min-w-14 shrink-0 object-contain" />}
             </NavLink>
             {sidebarExpanded && <button type="button" onClick={() => setSidebarPinned(value => !value)} aria-label={sidebarPinned ? (fa ? 'جمع‌کردن نوار کناری' : 'Unpin sidebar') : (fa ? 'ثابت‌کردن نوار کناری' : 'Pin sidebar')} aria-expanded={sidebarExpanded}
               title={sidebarPinned ? (fa ? 'جمع‌کردن پنل' : 'Collapse sidebar') : (fa ? 'ثابت‌کردن پنل' : 'Pin sidebar')}
@@ -371,11 +371,11 @@ export default function Layout() {
         </div>
         <GlobalSearch externalTrigger />
       </aside>
-      <div className="min-w-0 flex-1">
+      <div className="mealpha-layout-main min-w-0 flex-1">
         <header className="app-topbar sticky top-0 z-40 flex h-[calc(68px+env(safe-area-inset-top))] min-w-0 items-center justify-between gap-1 border-b bg-background/85 px-2.5 pt-[env(safe-area-inset-top)] backdrop-blur-2xl sm:h-[76px] sm:px-5 sm:pt-0 md:px-9">
           <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-3">
             <button type="button" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border/70 bg-card/70 shadow-sm backdrop-blur-xl md:hidden" ref={mobileMenuTriggerRef} onClick={() => setMobileMenu(v => !v)} aria-label={mobileMenu ? (fa ? 'بستن منو' : 'Close menu') : (fa ? 'بازکردن منو' : 'Open menu')} aria-expanded={mobileMenu} aria-controls="mealpha-mobile-menu" title={mobileMenu ? (fa ? 'بستن منو' : 'Close menu') : (fa ? 'بازکردن منو' : 'Open menu')}>{mobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}</button>
-            <div className="flex shrink-0 items-center md:hidden"><img src="/mealpha-brand.webp" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-10 w-10 object-contain" /></div>
+            <div className="flex shrink-0 items-center md:hidden"><img src="/mealpha-brand.webp" alt="MeAlpha Pro approved brand logo" data-testid="brand-logo" className="h-10 w-12 object-contain" /></div>
             <div className="hidden min-w-0 truncate text-xs text-muted-foreground lg:block">{fa ? 'فضای شخصی شما' : 'Your personal workspace'} <span className="mx-2 opacity-40">/</span><span className="font-semibold text-foreground">{currentNav ? (fa ? currentNav.labelFa || t(currentNav.k) : currentNav.labelEn || t(currentNav.k)) : t('dashboard')}</span></div>
           </div>
           <div className="hidden shrink-0 items-center gap-1 md:flex">
