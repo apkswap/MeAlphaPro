@@ -507,7 +507,7 @@ for (const viewport of viewports) {
     } else failures.push(`${viewport.name}: dedicated profile save button is missing`);
   } else failures.push(`${viewport.name}: profile name field is missing`);
   if (!(await page.getByText('راهنمای کامل راه‌اندازی Dropbox').count())) failures.push(`${viewport.name}: Dropbox setup guide is missing`);
-  const brandImage = page.locator('img[src="/mealpha-brand.webp"]:visible, img[src="/mealpha-logo-lockup.webp"]:visible').first();
+  const brandImage = page.locator('img[src="/mealpha-brand.webp"][alt*="MeAlpha Pro"]:visible').first();
   if (!(await brandImage.count())) failures.push(`${viewport.name}: visible approved brand image is missing`);
   else {
     const brandMetrics = await brandImage.evaluate(img => {
