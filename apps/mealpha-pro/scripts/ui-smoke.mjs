@@ -129,7 +129,7 @@ for (const viewport of viewports) {
   await page.locator('h1').first().waitFor({ timeout: 20000 });
   const brandAssetMetrics = await page.evaluate(async () => {
     const image = new Image();
-    image.src = '/mealpha-brand.webp';
+    image.src = '/mealpha-brand.svg';
     await image.decode();
     const canvas = document.createElement('canvas');
     canvas.width = image.naturalWidth;

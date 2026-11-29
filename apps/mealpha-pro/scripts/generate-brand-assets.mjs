@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BRAND_IMAGE = path.join(ROOT, 'public', 'mealpha-brand.webp');
+const BRAND_IMAGE = path.join(ROOT, 'public', 'mealpha-brand.svg');
 const source = await fs.readFile(BRAND_IMAGE);
 const target = process.argv[2] || 'all';
 
