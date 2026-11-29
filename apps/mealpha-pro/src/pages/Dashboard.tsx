@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bar as RBar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ArrowDownRight, ArrowUpRight, Minus, Check, Flame, Plus, Sparkles, Wallet, Target, CalendarDays, Clock3, ChevronLeft, ChevronRight, Eye, EyeOff, Trash2, NotebookPen } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Minus, Check, Flame, Plus, Sparkles, Wallet, Target, CalendarDays, Clock3, ChevronLeft, ChevronRight, Eye, EyeOff, Trash2, NotebookPen, Activity, Trophy, TrendingUp } from 'lucide-react';
 import { Checkbox } from '@project/components/ui/checkbox';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
@@ -57,12 +57,12 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       {[...new Set([...m.missing, ...nw.missing])].length > 0 && <div role="status" className="rounded-xl border border-[hsl(var(--warning)/.45)] bg-[hsl(var(--warning)/.08)] px-4 py-3 text-xs leading-6 text-[hsl(var(--warning))]">{t('missingRate')}: {[...new Set([...m.missing, ...nw.missing])].join(', ')} · {fa ? 'مبالغ این ارزها در جمع کل وارد نشده‌اند؛ نرخ تبدیل را در تنظیمات ثبت کنید.' : 'These amounts are excluded from totals until an exchange rate is configured.'}</div>}
-      <section className="relative overflow-hidden rounded-[28px] border bg-card p-5 shadow-sm sm:p-7">
-        <div className="pointer-events-none absolute -end-20 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 start-1/3 h-56 w-56 rounded-full bg-accent/10 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[30px] border border-sky-400/20 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-5 text-white shadow-2xl shadow-slate-950/10 sm:p-7">
+        <div className="pointer-events-none absolute -end-20 -top-24 h-72 w-72 rounded-full bg-sky-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 start-1/3 h-56 w-56 rounded-full bg-orange-500/10 blur-3xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-5">
           <div className="max-w-2xl">
-            <div className="mb-2 flex items-center gap-2 text-xs font-bold text-primary"><Sparkles className="h-4 w-4" />{fa ? 'مرکز فرماندهی شخصی' : 'PERSONAL COMMAND CENTER'}</div>
+            <div className="mb-2 flex items-center gap-2 text-xs font-bold text-sky-200"><Sparkles className="h-4 w-4" />{fa ? 'مرکز فرماندهی شخصی' : 'PERSONAL COMMAND CENTER'}</div>
             <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{greeting} {displayName}</h1>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">{fa ? 'یک نگاه به وضعیت مالی، اهداف و ریتم امروزت داشته باش.' : 'Your money, goals and daily rhythm — all in one clear view.'}</p>
           </div>
@@ -74,17 +74,29 @@ export default function Dashboard() {
             <Link to="/tasks" className="inline-flex h-10 items-center gap-2 rounded-xl border bg-background/70 px-4 text-xs font-semibold hover:bg-secondary"><CalendarDays className="h-4 w-4" />{fa ? 'برنامه امروز' : 'Today plan'}</Link>
           </div>
         </div>
-        <div className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border bg-background/65 p-4"><div className="flex items-center justify-between text-xs text-muted-foreground"><span>{t('netWorth')}</span><Wallet className="h-4 w-4 text-primary" /></div><div className="mt-2 break-words text-xl font-black tabular-nums sm:text-2xl">{nw.complete ? moneyText(nw.net) : '—'}</div>{showMoney && nw.complete && <MoneyEquivalents amount={nw.net} settings={settings} />}<div className="mt-1 text-[10px] text-muted-foreground">{fa ? 'دارایی خالص ثبت‌شده' : 'Recorded net worth'}</div></div>
+        <div className="relative mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur-xl"><div className="flex items-center justify-between text-xs text-muted-foreground"><span>{t('netWorth')}</span><Wallet className="h-4 w-4 text-primary" /></div><div className="mt-2 break-words text-xl font-black tabular-nums sm:text-2xl">{nw.complete ? moneyText(nw.net) : '—'}</div>{showMoney && nw.complete && <MoneyEquivalents amount={nw.net} settings={settings} />}<div className="mt-1 text-[10px] text-muted-foreground">{fa ? 'دارایی خالص ثبت‌شده' : 'Recorded net worth'}</div></div>
           <div className="rounded-2xl border bg-background/65 p-4"><div className="flex items-center justify-between text-xs text-muted-foreground"><span>{t('cashFlow')}</span>{!m.complete ? <Minus className="h-4 w-4 text-muted-foreground" /> : m.net >= 0 ? <ArrowUpRight className="h-4 w-4 text-emerald-500" /> : <ArrowDownRight className="h-4 w-4 text-rose-500" />}</div><div className={cn('mt-2 break-words text-xl font-black tabular-nums sm:text-2xl',!m.complete ? 'text-muted-foreground' : m.net >= 0 ? 'text-emerald-500' : 'text-rose-500')}>{m.complete ? moneyText(m.net) : '—'}</div>{showMoney && m.complete && <MoneyEquivalents amount={m.net} settings={settings} />}<div className="mt-1 text-[10px] text-muted-foreground">{fa ? 'خالص این ماه' : 'Net this month'}</div></div>
           <div className="col-span-2 rounded-2xl border bg-background/65 p-4 sm:col-span-1"><div className="flex items-center justify-between text-xs text-muted-foreground"><span>{t('overallScore')}</span><Sparkles className="h-4 w-4 text-primary" /></div><div className="mt-2 text-xl font-black tabular-nums sm:text-2xl">{sc.overall == null ? '—' : fmtNum(L,sc.overall)}<span className="ms-1 text-xs font-medium text-muted-foreground">/100</span></div><div className="mt-1 text-[10px] text-muted-foreground">{fa ? `پوشش داده: ${fmtNum(L,sc.coverage)} از ۴ حوزه` : `Data coverage: ${sc.coverage} of 4 areas`}</div></div>
           
         </div>
       </section>
-      <div className="grid min-w-0 gap-4">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[1.55fr_1fr]">
         <Panel title={fa ? 'جریان مالی' : 'Cash flow'} action={<Link to="/transactions" className="text-xs font-semibold text-primary">{fa ? 'همه تراکنش‌ها' : 'All transactions'} ↗</Link>}>
           <div className="mb-3 flex flex-wrap items-center gap-2"><span className="text-2xl font-black">{m.complete ? moneyText(m.net) : '—'}</span><span className={cn('rounded-full px-2 py-1 text-[10px] font-bold',!m.complete ? 'bg-muted text-muted-foreground' : m.net >= 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500')}>{!m.complete || m.savingsRate == null ? '—' : fmtNum(L,m.savingsRate*100)+'%'} {fa ? 'نرخ پس‌انداز' : 'savings rate'}</span></div>{showMoney && m.complete && <MoneyEquivalents amount={m.net} settings={settings} />}
           {showMoney && chart.every((item) => item.complete) ? <div className="h-40" dir="ltr"><ResponsiveContainer><BarChart data={chart} barGap={5}><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} /><XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={10} axisLine={false} tickLine={false} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} width={54} axisLine={false} tickLine={false} /><Tooltip content={moneyTooltip} /><RBar dataKey={t('income')} fill="hsl(var(--chart-3))" radius={[5,5,0,0]} /><RBar dataKey={t('expense')} fill="hsl(var(--chart-5))" radius={[5,5,0,0]} /></BarChart></ResponsiveContainer></div> : <div className={cn('grid place-items-center text-center text-sm text-muted-foreground', showMoney ? 'h-40' : 'h-24')}>{!showMoney ? (fa ? 'برای مشاهده نمودار، نمایش مبالغ را فعال کنید.' : 'Show amounts to view the financial chart.') : (fa ? 'به دلیل نبود نرخ تبدیل، نمودار کامل نیست.' : 'The chart is incomplete because exchange rates are missing.')}</div>}
+        </Panel>
+        <Panel title={fa ? 'نبض زندگی' : 'Life pulse'} action={<Link to="/insights" className="text-xs font-semibold text-primary">{fa ? 'تحلیل کامل' : 'Full insights'} ↗</Link>}>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-2xl border bg-background/60 p-3"><div className="flex items-center gap-2 text-[10px] text-muted-foreground"><Activity className="h-3.5 w-3.5 text-sky-500" />{t('overallScore')}</div><div className="mt-2 text-2xl font-black tabular-nums">{sc.overall == null ? '—' : fmtNum(L,sc.overall)}<span className="ms-1 text-[10px] font-medium text-muted-foreground">/100</span></div></div>
+            <div className="rounded-2xl border bg-background/60 p-3"><div className="flex items-center gap-2 text-[10px] text-muted-foreground"><Trophy className="h-3.5 w-3.5 text-amber-500" />{fa ? 'اهداف فعال' : 'Active goals'}</div><div className="mt-2 text-2xl font-black tabular-nums">{fmtNum(L,goals.length)}</div></div>
+            <div className="rounded-2xl border bg-background/60 p-3"><div className="flex items-center gap-2 text-[10px] text-muted-foreground"><Check className="h-3.5 w-3.5 text-emerald-500" />{t('completionRate')}</div><div className="mt-2 text-2xl font-black tabular-nums">{ts.completionRate == null ? '—' : fmtNum(L,ts.completionRate*100)+'%'}</div></div>
+            <div className="rounded-2xl border bg-background/60 p-3"><div className="flex items-center gap-2 text-[10px] text-muted-foreground"><TrendingUp className="h-3.5 w-3.5 text-orange-500" />{fa ? 'عادت‌های امروز' : 'Habits today'}</div><div className="mt-2 text-2xl font-black tabular-nums">{fmtNum(L,doneHabits)}<span className="mx-1 text-muted-foreground">/</span>{fmtNum(L,habits.length)}</div></div>
+          </div>
+          <div className="mt-4 rounded-2xl border bg-background/60 p-3">
+            <div className="mb-2 flex items-center justify-between text-xs"><span className="font-semibold">{fa ? 'اهداف در معرض ریسک' : 'Goals needing attention'}</span><span className="font-bold text-amber-500">{fmtNum(L,atRisk.length)}</span></div>
+            {goals.length ? <div className="space-y-2">{goals.slice(0,3).map(({g,i})=><div key={g.id}><div className="mb-1 flex justify-between gap-2 text-[10px]"><span className="truncate">{g.title}</span><span className="text-muted-foreground">{fmtNum(L,i.progress*100)}%</span></div><Bar value={i.progress} /></div>)}</div> : <p className="text-xs text-muted-foreground">{t('empty')}</p>}
+          </div>
         </Panel>
       </div>
       <GrowthEngine showMoney={showMoney} compact />
