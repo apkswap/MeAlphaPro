@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
 const BRAND_FILE = path.join(PUBLIC, 'mealpha-brand.svg');
 const BRAND_SVG = await fs.readFile(BRAND_FILE, 'utf8');
-const ROOT_SVG_TAG = BRAND_SVG.match(/<svg\\b[^>]*>/);
+const ROOT_SVG_TAG = BRAND_SVG.match(/<svg\b[^>]*>/);
 const ROOT_SVG_CLOSE = BRAND_SVG.lastIndexOf('</svg>');
 if (!ROOT_SVG_TAG || ROOT_SVG_CLOSE <= ROOT_SVG_TAG.index + ROOT_SVG_TAG[0].length) {
   throw new Error('The canonical MeAlpha brand SVG is invalid.');
