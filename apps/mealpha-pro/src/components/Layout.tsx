@@ -34,12 +34,18 @@ export default function Layout() {
   const [sidebarPinned, setSidebarPinned] = useState(false);
   const [sidebarHovered, setSidebarHovered] = useState(false);
   const [sidebarFocused, setSidebarFocused] = useState(false);
+  const sidebarOpenTimerRef = useRef<number | null>(null);
+  const sidebarCloseTimerRef = useRef<number | null>(null);
   const sidebarExpanded = sidebarPinned || sidebarHovered || sidebarFocused;
   const [financeOpen, setFinanceOpen] = useState(false);
   const [activePopover, setActivePopover] = useState<'notifications' | 'profile' | null>(null);
   const headerActionsRef = useRef<HTMLDivElement>(null);
   const firedTaskReminders = useRef(new Set<string>());
   const location = useLocation();
+  useEffect(() => () => {
+    if (sidebarOpenTimerRef.current !== null) window.clearTimeout(sidebarOpenTimerRef.current);
+    if (sidebarCloseTimerRef.current !== null) window.clearTimeout(sidebarCloseTimerRef.current);
+  }, []);
   useEffect(() => {
     let disposed = false;
     let timeoutId: number | undefined;
@@ -308,8 +314,28 @@ export default function Layout() {
       <aside className={cn('relative z-50 hidden h-screen w-[88px] shrink-0 md:sticky md:top-0 md:block transition-[width] duration-300 ease-out', sidebarExpanded ? 'md:w-[256px]' : 'md:w-[88px]')} aria-label={fa ? 'ناوبری اصلی' : 'Primary navigation'}>
         <div
           className={cn('mealpha-sidebar-panel absolute inset-y-4 start-3 z-50 flex flex-col rounded-[30px] border py-3 text-white shadow-2xl transition-[width] duration-300 ease-out', sidebarExpanded ? 'w-[232px] px-2.5' : 'w-[68px] px-1.5')}
-          onMouseEnter={() => setSidebarHovered(true)}
-          onMouseLeave={() => { setSidebarHovered(false); setSidebarFocused(false); }}
+          onMouseEnter={() => {
+            if (sidebarCloseTimerRef.current !== null) {
+              window.clearTimeout(sidebarCloseTimerRef.current);
+              sidebarCloseTimerRef.current = null;
+            }
+            if (sidebarOpenTimerRef.current !== null) window.clearTimeout(sidebarOpenTimerRef.current);
+            sidebarOpenTimerRef.current = window.setTimeout(() => {
+              setSidebarHovered(true);
+              sidebarOpenTimerRef.current = null;
+            }, 200);
+          }}
+          onMouseLeave={() => {
+            if (sidebarOpenTimerRef.current !== null) {
+              window.clearTimeout(sidebarOpenTimerRef.current);
+              sidebarOpenTimerRef.current = null;
+            }
+            if (sidebarCloseTimerRef.current !== null) window.clearTimeout(sidebarCloseTimerRef.current);
+            sidebarCloseTimerRef.current = window.setTimeout(() => {
+              setSidebarHovered(false);
+              sidebarCloseTimerRef.current = null;
+            }, 200);
+          }}
           onFocusCapture={() => setSidebarFocused(true)}
           onBlurCapture={event => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSidebarFocused(false);
@@ -322,7 +348,7 @@ export default function Layout() {
                     <img src="/mealpha-brand.svg" alt="MeAlpha Pro" data-testid="brand-logo" className="h-12 w-[68px] min-w-[68px] shrink-0 object-contain" />
                     <span className="min-w-0 leading-none">
                       <span className="block truncate text-[15px] font-black tracking-tight text-white">MeAlpha <span className="text-amber-300">Pro</span></span>
-                      <span className="mt-1.5 block truncate text-[8px] font-bold tracking-[.13em] text-sky-100/55">PLAN · MANAGE · ACHIEVE</span>
+                      <span className="mt-1.5 block truncate text-[8px] font-bold tracking-[.13em] text-sky-100/55">PLAN · ACHIEVE · GROW</span>
                     </span>
                   </span>
                 : <img src="/mealpha-brand.svg" alt="MeAlpha Pro" data-testid="brand-logo" className="h-12 w-14 min-w-14 shrink-0 object-contain" />}
