@@ -196,7 +196,11 @@ for (const viewport of viewports) {
           if (!(await sidebar.count())) failures.push(`${viewport.name}: desktop sidebar is missing`);
           else {
             await sidebar.hover();
-            await page.waitForTimeout(350);
+            await page.waitForFunction(() => {
+              const panel = document.querySelector('.mealpha-sidebar-panel');
+              const aside = panel?.closest('aside');
+              return !!panel && !!aside && panel.getBoundingClientRect().width >= 230 && aside.getBoundingClientRect().width >= 250;
+            }, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: desktop sidebar did not finish its hover-open transition`));
             const sidebarWidth = await sidebar.evaluate(el => el.getBoundingClientRect().width);
             if (sidebarWidth > 236) failures.push(`${viewport.name}: expanded desktop sidebar is too wide (${sidebarWidth}px)`);
             const expandedGeometry = await page.evaluate(() => {
@@ -570,14 +574,14 @@ for (const viewport of viewports) {
     } else failures.push(`${viewport.name}: dedicated profile save button is missing`);
   } else failures.push(`${viewport.name}: profile name field is missing`);
   if (!(await page.getByText('راهنمای کامل راه‌اندازی Dropbox').count())) failures.push(`${viewport.name}: Dropbox setup guide is missing`);
-  const brandImage = page.locator('img[src="/mealpha-brand.svg"][alt*="MeAlpha Pro"]:visible').first();
+  const brandImage = page.locator('img[src="/mealpha-logo.webp"][alt*="MeAlpha Pro"]:visible').first();
   if (!(await brandImage.count())) failures.push(`${viewport.name}: visible approved brand image is missing`);
   else {
     const brandMetrics = await brandImage.evaluate(img => {
       const box = img.getBoundingClientRect();
       return { loaded: img.complete && img.naturalWidth > 0, width: box.width, height: box.height, fit: getComputedStyle(img).objectFit, alt: img.alt };
     });
-    const expectedLogoSize = viewport.width >= 768 ? 56 : 36;
+    const expectedLogoSize = viewport.width >= 768 ? 48 : 36;
     if (!brandMetrics.loaded || brandMetrics.width < expectedLogoSize - 1 || brandMetrics.height < expectedLogoSize * 0.68 || brandMetrics.fit !== 'contain' || !brandMetrics.alt.includes('MeAlpha Pro')) {
       failures.push(`${viewport.name}: approved brand mark is missing, undersized, incorrectly labelled or cropped ${JSON.stringify(brandMetrics)}`);
     }
