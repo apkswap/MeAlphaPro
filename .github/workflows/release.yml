@@ -118,6 +118,10 @@ jobs:
           sudo apt-get install -y rpm fakeroot dpkg
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Install vector icon renderer
+        run: npm install --no-save --no-audit --no-fund sharp
+      - name: Generate and verify web brand assets
+        run: node apps/mealpha-pro/scripts/generate-brand-assets.mjs --web --verify
       - name: Build web application
         run: npm run build --workspace apps/mealpha-pro
       - name: Build Linux packages
@@ -164,6 +168,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Install vector icon renderer
         run: npm install --no-save --no-audit --no-fund sharp
+      - name: Generate and verify web brand assets
+        run: node apps/mealpha-pro/scripts/generate-brand-assets.mjs --web --verify
       - name: Build web application
         run: npm run build --workspace apps/mealpha-pro
       - name: Create Android project
