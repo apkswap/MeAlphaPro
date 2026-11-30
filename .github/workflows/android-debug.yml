@@ -49,6 +49,9 @@ jobs:
       - name: Sync Capacitor
         working-directory: apps/mealpha-pro
         run: npx cap sync android
+      - name: Set Android app version to v4
+        working-directory: apps/mealpha-pro
+        run: node scripts/configure-android-version.mjs
       - name: Configure Android Dropbox deep link
         working-directory: apps/mealpha-pro
         run: |
@@ -83,13 +86,13 @@ jobs:
           APK="apps/mealpha-pro/android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           mkdir -p release-assets
-          cp "$APK" release-assets/MeAlpha-Pro-Android-debug.apk
-          sha256sum release-assets/MeAlpha-Pro-Android-debug.apk > release-assets/SHA256SUMS.txt
+          cp "$APK" release-assets/MeAlpha-Pro-v4-Android-debug.apk
+          sha256sum release-assets/MeAlpha-Pro-v4-Android-debug.apk > release-assets/SHA256SUMS-v4.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: MeAlpha-Pro-Android-debug
+          name: MeAlpha-Pro-v4-Android-debug
           path: |
-            release-assets/MeAlpha-Pro-Android-debug.apk
-            release-assets/SHA256SUMS.txt
+            release-assets/MeAlpha-Pro-v4-Android-debug.apk
+            release-assets/SHA256SUMS-v4.txt
           if-no-files-found: error
           retention-days: 14

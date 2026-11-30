@@ -743,6 +743,12 @@ for (const viewport of viewports) {
       const saveProfile = page.getByTestId('save-profile-settings');
       await coralAccent.waitFor({ state: 'visible', timeout: 10000 });
       await violetAccent.waitFor({ state: 'visible', timeout: 10000 });
+      const appVersionLabel = page.getByTestId('app-version');
+      await appVersionLabel.waitFor({ state: 'visible', timeout: 5000 }).catch(() => failures.push(`${viewport.name}: app version label is missing`));
+      const displayedAppVersion = await appVersionLabel.textContent().catch(() => '');
+      if (!displayedAppVersion?.includes('v4') || !displayedAppVersion.includes('4.0.0')) {
+        failures.push(`${viewport.name}: app does not identify itself as MeAlpha Pro v4 (4.0.0): ${displayedAppVersion}`);
+      }
       await saveProfile.waitFor({ state: 'visible', timeout: 10000 });
       if (await coralAccent.count() && await violetAccent.count() && await saveProfile.count()) {
         await coralAccent.click();

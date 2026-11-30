@@ -1,4 +1,6 @@
-# MeAlpha Pro
+# MeAlpha Pro v4
+
+**نسخه جاری: v4 (شماره نسخه بسته‌بندی 4.0.0).** خروجی‌های Windows، Android و Linux همگی با شناسه نسخه v4 ساخته می‌شوند.
 
 نسخه مستقل و Local-first برای برنامه‌ریزی شخصی، پیگیری عادت‌ها و اهداف، مدیریت مالی و تحلیل عملکرد.
 
@@ -102,9 +104,9 @@ Artifactها پس از موفقیت workflow در صفحه همان اجرای G
 نسخه‌های رسمی ویندوز و اندروید پس از موفقیت بیلد هر دو پلتفرم در بخش GitHub Releases منتشر می‌شوند:
 
 - [دریافت آخرین نسخه](https://github.com/apkswap/MeAlphaPro/releases/latest)
-- نصب‌کننده ویندوز: `MeAlpha-Pro-Windows-x64.exe`
-- فایل اندروید: `MeAlpha-Pro-Android.apk`
-- هش‌های بررسی صحت فایل: `SHA256SUMS.txt`
+- نصب‌کننده ویندوز: `MeAlpha-Pro-v4-Windows-x64.exe`
+- فایل اندروید: `MeAlpha-Pro-v4-Android.apk`
+- هش‌های بررسی صحت فایل: `SHA256SUMS-v4.txt`
 
 **توجه:** APK فعلی با کلید Debug امضا می‌شود و برای نصب مستقیم و ارزیابی است؛ این فایل نسخه امضاشده مخصوص انتشار در Google Play نیست. برای هر انتشار جدید باید شماره نسخه در `apps/mealpha-pro/package.json` افزایش یابد.
 

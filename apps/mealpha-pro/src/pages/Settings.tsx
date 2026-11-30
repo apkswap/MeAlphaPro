@@ -511,6 +511,10 @@ export default function SettingsPage() {
         </div>
         <div className="mt-4 flex flex-wrap gap-2 border-t pt-4"><Button type="button" variant="outline" onClick={() => void exportBackup()}><Download className="h-4 w-4 me-2" />{fa ? 'خروجی پشتیبان' : 'Export backup'}</Button><Button type="button" variant="outline" onClick={() => importInputRef.current?.click()}><Upload className="h-4 w-4 me-2" />{fa ? 'انتخاب فایل پشتیبان' : 'Choose backup file'}</Button><input ref={importInputRef} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label={fa ? 'انتخاب فایل پشتیبان' : 'Choose backup file'} onChange={(e) => void importBackup(e.target.files?.[0])} /></div>
       </Panel>
+      <div data-testid="app-version" className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
+        <span>MeAlpha Pro</span>
+        <span dir="ltr" className="font-semibold tracking-wide">{__APP_RELEASE_LABEL__} · {__APP_VERSION__}</span>
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - fix/dropbox-settings-save-logo-sizing
+      - feat/mealpha-gold-ma-logo-taskbar-delay-2026-11-30
     paths:
       - "apps/mealpha-pro/**"
       - "packages/**"
@@ -34,7 +35,12 @@ jobs:
         id: version
         run: |
           VERSION=$(node -p "require('./apps/mealpha-pro/package.json').version")
+          if [ "$VERSION" != "4.0.0" ]; then
+            echo "::error::This release workflow is reserved for MeAlpha Pro v4 (4.0.0); got $VERSION."
+            exit 1
+          fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "release_label=v4" >> "$GITHUB_OUTPUT"
 
   windows:
     runs-on: windows-latest
@@ -93,11 +99,11 @@ jobs:
           New-Item -ItemType Directory -Force release-assets | Out-Null
           $installer = Get-ChildItem "apps/mealpha-pro/release" -Filter "*.exe" -File | Select-Object -First 1
           if (-not $installer) { throw "No Windows installer was produced." }
-          Copy-Item $installer.FullName "release-assets/MeAlpha-Pro-Windows-x64.exe"
+          Copy-Item $installer.FullName "release-assets/MeAlpha-Pro-v4-Windows-x64.exe"
       - uses: actions/upload-artifact@v4
         with:
-          name: MeAlpha-Pro-Windows-x64
-          path: release-assets/MeAlpha-Pro-Windows-x64.exe
+          name: MeAlpha-Pro-v4-Windows-x64
+          path: release-assets/MeAlpha-Pro-v4-Windows-x64.exe
           if-no-files-found: error
           retention-days: 7
 
@@ -134,14 +140,14 @@ jobs:
           DEB=$(find apps/mealpha-pro/release -maxdepth 1 -type f -name "*.deb" -print -quit)
           test -n "$APPIMAGE" || { echo "No Linux AppImage was produced."; exit 1; }
           test -n "$DEB" || { echo "No Linux DEB package was produced."; exit 1; }
-          cp "$APPIMAGE" release-assets/MeAlpha-Pro-Linux-x64.AppImage
-          cp "$DEB" release-assets/MeAlpha-Pro-Linux-x64.deb
+          cp "$APPIMAGE" release-assets/MeAlpha-Pro-v4-Linux-x64.AppImage
+          cp "$DEB" release-assets/MeAlpha-Pro-v4-Linux-x64.deb
       - uses: actions/upload-artifact@v4
         with:
-          name: MeAlpha-Pro-Linux-x64
+          name: MeAlpha-Pro-v4-Linux-x64
           path: |
-            release-assets/MeAlpha-Pro-Linux-x64.AppImage
-            release-assets/MeAlpha-Pro-Linux-x64.deb
+            release-assets/MeAlpha-Pro-v4-Linux-x64.AppImage
+            release-assets/MeAlpha-Pro-v4-Linux-x64.deb
           if-no-files-found: error
           retention-days: 7
 
@@ -178,6 +184,9 @@ jobs:
       - name: Sync Capacitor
         working-directory: apps/mealpha-pro
         run: npx cap sync android
+      - name: Set Android app version to v4
+        working-directory: apps/mealpha-pro
+        run: node scripts/configure-android-version.mjs
       - name: Configure Android Dropbox deep link
         working-directory: apps/mealpha-pro
         run: |
@@ -232,7 +241,7 @@ jobs:
           set -euo pipefail
           KEYSTORE_PATH="$RUNNER_TEMP/mealpha-release.jks"
           APK_IN="apps/mealpha-pro/android/app/build/outputs/apk/release/app-release-unsigned.apk"
-          APK_OUT="release-assets/MeAlpha-Pro-Android.apk"
+          APK_OUT="release-assets/MeAlpha-Pro-v4-Android.apk"
           mkdir -p release-assets
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
@@ -244,15 +253,15 @@ jobs:
           echo "Verified production-signed Android release APK."
       - name: Verify release artifact is not debug
         run: |
-          test -s release-assets/MeAlpha-Pro-Android.apk
-          if unzip -p release-assets/MeAlpha-Pro-Android.apk AndroidManifest.xml | grep -qi 'debuggable'; then
+          test -s release-assets/MeAlpha-Pro-v4-Android.apk
+          if unzip -p release-assets/MeAlpha-Pro-v4-Android.apk AndroidManifest.xml | grep -qi 'debuggable'; then
             echo "::error::Debuggable Android APK detected."
             exit 1
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: MeAlpha-Pro-Android-APK
-          path: release-assets/MeAlpha-Pro-Android.apk
+          name: MeAlpha-Pro-v4-Android-APK
+          path: release-assets/MeAlpha-Pro-v4-Android.apk
           if-no-files-found: error
           retention-days: 7
 
@@ -271,30 +280,30 @@ jobs:
       - name: Generate SHA-256 checksums
         run: |
           cd release-assets
-          sha256sum MeAlpha-Pro-Windows-x64.exe MeAlpha-Pro-Android.apk MeAlpha-Pro-Linux-x64.AppImage MeAlpha-Pro-Linux-x64.deb > SHA256SUMS.txt
+          sha256sum MeAlpha-Pro-v4-Windows-x64.exe MeAlpha-Pro-v4-Android.apk MeAlpha-Pro-v4-Linux-x64.AppImage MeAlpha-Pro-v4-Linux-x64.deb > SHA256SUMS-v4.txt
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ needs.version.outputs.version }}
-          name: MeAlpha Pro v${{ needs.version.outputs.version }}
+          tag_name: v4
+          name: MeAlpha Pro v4
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
           make_latest: true
           fail_on_unmatched_files: true
           body: |
-            ## MeAlpha Pro v${{ needs.version.outputs.version }}
+            ## MeAlpha Pro v4
 
-            Download the Windows installer, Android APK, or Linux packages below.
+            Product version: **v4 (4.0.0)**. Download the matching v4 package for your platform.
 
-            - **Windows:** `MeAlpha-Pro-Windows-x64.exe` (Authenticode-signed when a trusted publisher certificate is configured)
-            - **Android:** `MeAlpha-Pro-Android.apk` (production Release build, signed with the official Android release keystore; publishing fails if signing credentials are missing)
-            - **Linux:** `MeAlpha-Pro-Linux-x64.AppImage` and `MeAlpha-Pro-Linux-x64.deb`
-            - **Integrity:** verify downloads with `SHA256SUMS.txt`
+            - **Windows:** `MeAlpha-Pro-v4-Windows-x64.exe` (Authenticode-signed when a trusted publisher certificate is configured)
+            - **Android:** `MeAlpha-Pro-v4-Android.apk` (production Release build, signed with the official Android release keystore; publishing fails if signing credentials are missing)
+            - **Linux:** `MeAlpha-Pro-v4-Linux-x64.AppImage` and `MeAlpha-Pro-v4-Linux-x64.deb`
+            - **Integrity:** verify downloads with `SHA256SUMS-v4.txt`
 
             See the repository README for setup notes and current feature scope.
           files: |
-            release-assets/MeAlpha-Pro-Windows-x64.exe
-            release-assets/MeAlpha-Pro-Android.apk
-            release-assets/MeAlpha-Pro-Linux-x64.AppImage
-            release-assets/MeAlpha-Pro-Linux-x64.deb
-            release-assets/SHA256SUMS.txt
+            release-assets/MeAlpha-Pro-v4-Windows-x64.exe
+            release-assets/MeAlpha-Pro-v4-Android.apk
+            release-assets/MeAlpha-Pro-v4-Linux-x64.AppImage
+            release-assets/MeAlpha-Pro-v4-Linux-x64.deb
+            release-assets/SHA256SUMS-v4.txt

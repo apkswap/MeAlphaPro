@@ -62,10 +62,17 @@ jobs:
             throw "Build completed but no Windows EXE installer was found."
           }
           $files | Format-Table Name, Length
+      - name: Prepare v4 Windows installer artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release-assets | Out-Null
+          $installer = Get-ChildItem "apps/mealpha-pro/release" -Filter "*.exe" -File | Select-Object -First 1
+          if (-not $installer) { throw "Windows v4 installer was not produced." }
+          Copy-Item $installer.FullName "release-assets/MeAlpha-Pro-v4-Windows-x64.exe"
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: MeAlpha-Pro-Windows-x64
-          path: apps/mealpha-pro/release/*.exe
+          name: MeAlpha-Pro-v4-Windows-x64
+          path: release-assets/MeAlpha-Pro-v4-Windows-x64.exe
           if-no-files-found: error
           retention-days: 14

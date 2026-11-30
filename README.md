@@ -1,5 +1,7 @@
 <!-- Search-friendly product summary -->
-# MeAlpha Pro — Personal Planner, Finance & Productivity App
+# MeAlpha Pro v4 — Personal Planner, Finance & Productivity App
+
+**Current release: v4 (application package version 4.0.0).** Windows, Android and Linux packages share the same v4 identity.
 
 [GitHub Actions](https://github.com/apkswap/MeAlphaPro/actions) · [Repository](https://github.com/apkswap/MeAlphaPro)
 
@@ -174,9 +176,9 @@ Source code and build workflows are maintained in this repository:
 Official Windows and Android packages are published in **GitHub Releases** after both platform builds pass.
 
 - **Latest release:** https://github.com/apkswap/MeAlphaPro/releases/latest
-- **Windows installer:** `MeAlpha-Pro-Windows-x64.exe`
-- **Android APK:** `MeAlpha-Pro-Android.apk`
-- **SHA-256 checksums:** `SHA256SUMS.txt`
+- **Windows installer:** `MeAlpha-Pro-v4-Windows-x64.exe`
+- **Android APK:** `MeAlpha-Pro-v4-Android.apk`
+- **SHA-256 checksums:** `SHA256SUMS-v4.txt`
 
 The Android package produced by the current release workflow is a debug-signed APK intended for direct installation and evaluation. It is not a Google Play production-signed build. For each public release, the app version in `apps/mealpha-pro/package.json` must be incremented; pushes to `main` that modify the app trigger the Windows and Android release pipeline.
 
