@@ -140,7 +140,7 @@ for (const viewport of viewports) {
   }
   const brandAssetMetrics = await page.evaluate(async () => {
     const image = new Image();
-    image.src = '/mealpha-brand.svg';
+    image.src = '/mealpha-logo.webp';
     await image.decode();
     const canvas = document.createElement('canvas');
     canvas.width = image.naturalWidth;
@@ -152,9 +152,10 @@ for (const viewport of viewports) {
     const alpha = corners.map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]);
     return { width: image.naturalWidth, height: image.naturalHeight, alpha };
   });
-  if (brandAssetMetrics.width < 512 || brandAssetMetrics.width / brandAssetMetrics.height < 1.3 ||
+  if (brandAssetMetrics.width < 160 || brandAssetMetrics.height < 160 ||
+      brandAssetMetrics.width !== brandAssetMetrics.height ||
       brandAssetMetrics.alpha.some(value => value !== 0)) {
-    failures.push(viewport.name + ': brand mark must be high-resolution, text-free landscape artwork with transparent corners ' + JSON.stringify(brandAssetMetrics));
+    failures.push(viewport.name + ': approved brand mark must be a high-resolution square image with transparent corners ' + JSON.stringify(brandAssetMetrics));
   }
   if (viewport.name === 'desktop' || viewport.name === 'mobile' || viewport.name === 'small-mobile') {
     await page.screenshot({ path: `ui-${viewport.name}.png`, fullPage: true });
@@ -217,16 +218,23 @@ for (const viewport of viewports) {
               for (const label of [/تراکنش‌ها|Transactions/, /دارایی‌ها|Assets/, /بدهی‌ها|Liabilities/]) {
                 if (!(await page.getByRole('link', { name: label }).count())) failures.push(`${viewport.name}: finance subtask ${label} is missing`);
               }
-              await page.mouse.move(20, viewport.height - 20);
-              await sidebar.locator('a').first().focus();
-              await page.waitForFunction(() => document.querySelector('.mealpha-sidebar-panel')?.getBoundingClientRect().width > 200, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: keyboard focus did not expand desktop navigation`));
-              await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
-              await page.mouse.move(20, viewport.height - 20);
+              // Regression: clicking a sidebar item must not pin the hover panel open after the pointer leaves.
+              await page.mouse.move(viewport.width - 30, viewport.height - 5);
               await page.waitForFunction(() => {
                 const panel = document.querySelector('.mealpha-sidebar-panel');
                 const aside = panel?.closest('aside');
                 return !!panel && !!aside && panel.getBoundingClientRect().width < 100 && aside.getBoundingClientRect().width < 100;
-              }, undefined, { timeout: 4000 }).catch(() => failures.push(`${viewport.name}: desktop navigation did not collapse after focus left`));
+              }, undefined, { timeout: 4000 }).catch(() => failures.push(`${viewport.name}: sidebar stayed open after pointer left for the bottom taskbar`));
+              // A real Tab key marks focus as keyboard-originated and should still expand the sidebar.
+              await page.keyboard.press('Tab');
+              await page.waitForFunction(() => document.querySelector('.mealpha-sidebar-panel')?.getBoundingClientRect().width > 200, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: keyboard focus did not expand desktop navigation`));
+              await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
+              await page.mouse.move(viewport.width - 30, viewport.height - 5);
+              await page.waitForFunction(() => {
+                const panel = document.querySelector('.mealpha-sidebar-panel');
+                const aside = panel?.closest('aside');
+                return !!panel && !!aside && panel.getBoundingClientRect().width < 100 && aside.getBoundingClientRect().width < 100;
+              }, undefined, { timeout: 4000 }).catch(() => failures.push(`${viewport.name}: desktop navigation did not collapse after keyboard focus left`));
               const collapsedGeometry = await page.evaluate(() => {
                 const aside = document.querySelector('aside[aria-label="Primary navigation"], aside[aria-label="ناوبری اصلی"]');
                 const main = document.querySelector('.mealpha-layout-main');
