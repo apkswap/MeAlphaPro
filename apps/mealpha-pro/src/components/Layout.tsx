@@ -36,6 +36,7 @@ export default function Layout() {
   const [sidebarFocused, setSidebarFocused] = useState(false);
   const sidebarOpenTimerRef = useRef<number | null>(null);
   const sidebarCloseTimerRef = useRef<number | null>(null);
+  const sidebarKeyboardNavigationRef = useRef(false);
   const sidebarExpanded = sidebarPinned || sidebarHovered || sidebarFocused;
   const [financeOpen, setFinanceOpen] = useState(false);
   const [activePopover, setActivePopover] = useState<'notifications' | 'profile' | null>(null);
@@ -45,6 +46,25 @@ export default function Layout() {
   useEffect(() => () => {
     if (sidebarOpenTimerRef.current !== null) window.clearTimeout(sidebarOpenTimerRef.current);
     if (sidebarCloseTimerRef.current !== null) window.clearTimeout(sidebarCloseTimerRef.current);
+  }, []);
+  useEffect(() => {
+    const onKeyboardNavigation = (event: KeyboardEvent) => {
+      if (['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+        sidebarKeyboardNavigationRef.current = true;
+      }
+    };
+    const onPointerNavigation = () => {
+      sidebarKeyboardNavigationRef.current = false;
+    };
+
+    document.addEventListener('keydown', onKeyboardNavigation, true);
+    document.addEventListener('pointermove', onPointerNavigation, true);
+    document.addEventListener('pointerdown', onPointerNavigation, true);
+    return () => {
+      document.removeEventListener('keydown', onKeyboardNavigation, true);
+      document.removeEventListener('pointermove', onPointerNavigation, true);
+      document.removeEventListener('pointerdown', onPointerNavigation, true);
+    };
   }, []);
   useEffect(() => {
     let disposed = false;
@@ -330,13 +350,18 @@ export default function Layout() {
               window.clearTimeout(sidebarOpenTimerRef.current);
               sidebarOpenTimerRef.current = null;
             }
+            // Pointer departure must not leave the sidebar expanded because a clicked item kept focus.
+            if (!sidebarKeyboardNavigationRef.current) setSidebarFocused(false);
             if (sidebarCloseTimerRef.current !== null) window.clearTimeout(sidebarCloseTimerRef.current);
             sidebarCloseTimerRef.current = window.setTimeout(() => {
               setSidebarHovered(false);
               sidebarCloseTimerRef.current = null;
             }, 200);
           }}
-          onFocusCapture={() => setSidebarFocused(true)}
+          onFocusCapture={() => {
+            // Only keyboard-originated focus should keep the hover sidebar expanded.
+            if (sidebarKeyboardNavigationRef.current) setSidebarFocused(true);
+          }}
           onBlurCapture={event => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSidebarFocused(false);
           }}
