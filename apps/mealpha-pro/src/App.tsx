@@ -17,12 +17,18 @@ import Workspace from './pages/Workspace';
 function Splash() {
   return (
     <div className="grid min-h-screen place-items-center bg-background">
-      <img
-        src="/mealpha-brand.svg"
-        alt="MeAlpha Pro"
-        data-testid="brand-logo"
-        className="h-32 w-48 object-contain drop-shadow-[0_12px_34px_rgba(35,177,255,.2)]"
-      />
+      <div className="flex flex-col items-center gap-3">
+        <img
+          src="/mealpha-brand.svg"
+          alt="MeAlpha Pro"
+          data-testid="brand-logo"
+          className="h-36 w-36 object-contain drop-shadow-[0_12px_34px_rgba(218,166,74,.22)]"
+        />
+        <div className="text-center">
+          <div className="text-2xl font-black tracking-tight text-foreground">MeAlpha <span className="text-amber-400">Pro</span></div>
+          <div className="mt-1 text-[10px] font-semibold tracking-[.28em] text-muted-foreground">PLAN · ACHIEVE · GROW</div>
+        </div>
+      </div>
     </div>
   );
 }
