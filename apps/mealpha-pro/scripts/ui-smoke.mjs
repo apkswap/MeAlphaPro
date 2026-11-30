@@ -223,17 +223,25 @@ for (const viewport of viewports) {
                 if (!(await page.getByRole('link', { name: label }).count())) failures.push(`${viewport.name}: finance subtask ${label} is missing`);
               }
               // Regression: clicking a sidebar item must not pin the hover panel open after the pointer leaves.
-              await page.mouse.move(viewport.width - 30, viewport.height - 5);
+              const mainBoundsAfterNavigation = await page.locator('.mealpha-layout-main').boundingBox();
+              await page.mouse.move(
+                mainBoundsAfterNavigation ? mainBoundsAfterNavigation.x + mainBoundsAfterNavigation.width / 2 : viewport.width - 30,
+                mainBoundsAfterNavigation ? mainBoundsAfterNavigation.y + Math.min(120, mainBoundsAfterNavigation.height / 2) : viewport.height - 5
+              );
               await page.waitForFunction(() => {
                 const panel = document.querySelector('.mealpha-sidebar-panel');
                 const aside = panel?.closest('aside');
                 return !!panel && !!aside && panel.getBoundingClientRect().width < 100 && aside.getBoundingClientRect().width < 100;
-              }, undefined, { timeout: 4000 }).catch(() => failures.push(`${viewport.name}: sidebar stayed open after pointer left for the bottom taskbar`));
+              }, undefined, { timeout: 4000 }).catch(() => failures.push(`${viewport.name}: sidebar stayed open after pointer left its full rail area`));
               // A real Tab key marks focus as keyboard-originated and should still expand the sidebar.
               await page.keyboard.press('Tab');
               await page.waitForFunction(() => document.querySelector('.mealpha-sidebar-panel')?.getBoundingClientRect().width > 200, undefined, { timeout: 3000 }).catch(() => failures.push(`${viewport.name}: keyboard focus did not expand desktop navigation`));
               await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
-              await page.mouse.move(viewport.width - 30, viewport.height - 5);
+              const mainBoundsAfterKeyboard = await page.locator('.mealpha-layout-main').boundingBox();
+              await page.mouse.move(
+                mainBoundsAfterKeyboard ? mainBoundsAfterKeyboard.x + mainBoundsAfterKeyboard.width / 2 : viewport.width - 30,
+                mainBoundsAfterKeyboard ? mainBoundsAfterKeyboard.y + Math.min(120, mainBoundsAfterKeyboard.height / 2) : viewport.height - 5
+              );
               await page.waitForFunction(() => {
                 const panel = document.querySelector('.mealpha-sidebar-panel');
                 const aside = panel?.closest('aside');
