@@ -22,7 +22,7 @@ function Splash() {
           src="/mealpha-brand.svg"
           alt="MeAlpha Pro"
           data-testid="brand-logo"
-          className="h-36 w-36 object-contain drop-shadow-[0_12px_34px_rgba(218,166,74,.22)]"
+          className="h-36 w-36 rounded-[32px] bg-[#071426] p-4 object-contain shadow-[0_16px_38px_rgba(7,20,38,.3)]"
         />
         <div className="text-center">
           <div className="text-2xl font-black tracking-tight text-foreground">MeAlpha <span className="text-amber-400">Pro</span></div>
