@@ -5,4 +5,4 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = ROOT / "scripts" / "generate-brand-assets.mjs"
-subprocess.run(["node", str(GENERATOR), "--android"], cwd=ROOT, check=True)
+subprocess.run(["node", str(GENERATOR), "--android", "--verify"], cwd=ROOT, check=True)
