@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * MeAlpha Pro brand asset pipeline.
- * mealpha-brand.svg is the single source of truth for the approved symbol.
- * All Windows, Android, favicon and PWA assets are generated from it.
+ * mealpha-logo.webp is the canonical approved circular MA emblem.
+ * Its transparent exterior is preserved for web and Windows; native
+ * launcher backgrounds use the matching deep-navy brand color.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,65 +12,50 @@ import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
-const BRAND_FILE = path.join(PUBLIC, 'mealpha-brand.svg');
-const BRAND_SVG = await fs.readFile(BRAND_FILE, 'utf8');
-const ROOT_SVG_TAG = BRAND_SVG.match(/<svg\b[^>]*>/);
-const ROOT_SVG_CLOSE = BRAND_SVG.lastIndexOf('</svg>');
-if (!ROOT_SVG_TAG || ROOT_SVG_CLOSE <= ROOT_SVG_TAG.index + ROOT_SVG_TAG[0].length) {
-  throw new Error('The canonical MeAlpha brand SVG is invalid.');
+const BRAND_FILE = path.join(PUBLIC, 'mealpha-logo.webp');
+const BRAND_IMAGE = await fs.readFile(BRAND_FILE);
+const BRAND_META = await sharp(BRAND_IMAGE).metadata();
+if (BRAND_META.format !== 'webp' || BRAND_META.width !== BRAND_META.height ||
+    BRAND_META.width < 160 || !BRAND_META.hasAlpha) {
+  throw new Error('The canonical MeAlpha logo must be a square transparent WebP of at least 160px.');
 }
-const BRAND_INNER = BRAND_SVG.slice(ROOT_SVG_TAG.index + ROOT_SVG_TAG[0].length, ROOT_SVG_CLOSE);
-if (!BRAND_INNER.trim()) throw new Error('The canonical MeAlpha brand SVG has no artwork.');
 
-const iconPrefix = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">',
-  '  <title id="title">MeAlpha Pro app icon</title>',
-  '  <desc id="desc">The metallic-gold MA monogram enclosed by a refined circular ring on a deep navy background.</desc>',
-  '  <defs>',
-  '    <linearGradient id="iconBackground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10213B"/><stop offset=".52" stop-color="#071426"/><stop offset="1" stop-color="#030914"/></linearGradient>',
-  '    <radialGradient id="iconBlueGlow" cx=".2" cy=".2" r=".75"><stop stop-color="#1B5CA8" stop-opacity=".34"/><stop offset="1" stop-color="#1B5CA8" stop-opacity="0"/></radialGradient>',
-  '    <radialGradient id="iconGoldGlow" cx=".78" cy=".72" r=".52"><stop stop-color="#C98A2F" stop-opacity=".2"/><stop offset="1" stop-color="#C98A2F" stop-opacity="0"/></radialGradient>',
-  '    <linearGradient id="iconRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE8A0" stop-opacity=".9"/><stop offset=".52" stop-color="#D59A3E" stop-opacity=".24"/><stop offset="1" stop-color="#8F571B" stop-opacity=".76"/></linearGradient>',
-  '  </defs>',
-  '  <rect width="1024" height="1024" fill="url(#iconBackground)"/>',
-  '  <rect width="1024" height="1024" fill="url(#iconBlueGlow)"/>',
-  '  <rect width="1024" height="1024" fill="url(#iconGoldGlow)"/>',
-  '  <path d="M-80 790 C210 610 435 665 650 810 S1040 1000 1160 770" fill="none" stroke="#C18A3E" stroke-opacity=".12" stroke-width="3"/>',
-  '  <path d="M-100 225 C180 35 405 45 625 175 S980 370 1130 180" fill="none" stroke="#8CB6ED" stroke-opacity=".12" stroke-width="3"/>'
-];
-const iconGroup = ['  <svg x="72" y="72" width="880" height="880" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid meet">', BRAND_INNER, '  </svg>'];
-const iconSuffix = [
-  '  <rect x="20" y="20" width="984" height="984" rx="218" fill="none" stroke="url(#iconRim)" stroke-width="5"/>',
-  '  <rect x="34" y="34" width="956" height="956" rx="204" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="3"/>',
-  '</svg>'
-];
-const ICON_SVG = [...iconPrefix, ...iconGroup, ...iconSuffix].join('\n');
-const BACKGROUND_SVG = [...iconPrefix, ...iconSuffix].join('\n');
+const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
+const NAVY = { r: 7, g: 24, b: 45, alpha: 1 };
+const PNG_OPTIONS = { compressionLevel: 9, adaptiveFiltering: true };
 
-async function renderIcon(size) {
-  return sharp(Buffer.from(ICON_SVG)).resize(size, size, { fit: 'fill' })
-    .png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer();
+async function renderTransparent(size) {
+  return sharp(BRAND_IMAGE)
+    .resize(size, size, { fit: 'contain', background: TRANSPARENT })
+    .png(PNG_OPTIONS)
+    .toBuffer();
 }
 
 async function renderForeground(size, safeFraction = 0.66) {
-  const inset = Math.round(size * (1 - safeFraction) / 2);
-  const innerSize = size - inset * 2;
-  const svg = [
-    '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">',
-    '  <svg x="' + inset + '" y="' + inset + '" width="' + innerSize + '" height="' + innerSize + '" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid meet">',
-    BRAND_INNER,
-    '  </svg>',
-    '</svg>'
-  ].join('\n');
-  return sharp(Buffer.from(svg)).png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer();
+  const innerSize = Math.max(1, Math.round(size * safeFraction));
+  const inset = Math.floor((size - innerSize) / 2);
+  const trailing = size - innerSize - inset;
+  return sharp(BRAND_IMAGE)
+    .resize(innerSize, innerSize, { fit: 'contain', background: TRANSPARENT })
+    .extend({
+      top: inset,
+      bottom: trailing,
+      left: inset,
+      right: trailing,
+      background: TRANSPARENT
+    })
+    .png(PNG_OPTIONS)
+    .toBuffer();
 }
 
-async function renderMaskable(size) {
-  const background = await sharp(Buffer.from(BACKGROUND_SVG)).resize(size, size, { fit: 'fill' }).png().toBuffer();
-  const foreground = await renderForeground(size, 0.66);
-  return sharp(background).composite([{ input: foreground }])
-    .png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer();
+async function renderSquareIcon(size, safeFraction = 1) {
+  const foreground = await renderForeground(size, safeFraction);
+  return sharp({
+    create: { width: size, height: size, channels: 4, background: NAVY }
+  })
+    .composite([{ input: foreground }])
+    .png(PNG_OPTIONS)
+    .toBuffer();
 }
 
 async function writePng(file, bytes) {
@@ -79,7 +65,7 @@ async function writePng(file, bytes) {
 
 async function createIco(file) {
   const sizes = [16, 24, 32, 48, 64, 128, 256];
-  const images = await Promise.all(sizes.map(async size => ({ size, bytes: await renderIcon(size) })));
+  const images = await Promise.all(sizes.map(async size => ({ size, bytes: await renderTransparent(size) })));
   const headerSize = 6 + images.length * 16;
   let offset = headerSize;
   const directory = Buffer.alloc(headerSize);
@@ -104,21 +90,19 @@ async function createIco(file) {
 }
 
 async function generateWeb() {
-  await fs.writeFile(path.join(PUBLIC, 'mealpha-icon.svg'), ICON_SVG);
-  await fs.writeFile(path.join(PUBLIC, 'mealpha.svg'), ICON_SVG);
-  await fs.writeFile(path.resolve(ROOT, '../../docs/favicon.svg'), ICON_SVG);
   await createIco(path.join(PUBLIC, 'favicon.ico'));
-  await writePng(path.join(PUBLIC, 'favicon-32.png'), await renderIcon(32));
-  await writePng(path.join(PUBLIC, 'apple-touch-icon.png'), await renderIcon(180));
-  await writePng(path.join(PUBLIC, 'pwa-192.png'), await renderIcon(192));
-  await writePng(path.join(PUBLIC, 'pwa-512.png'), await renderIcon(512));
-  await writePng(path.join(PUBLIC, 'pwa-maskable-512.png'), await renderMaskable(512));
-  console.log('Generated web favicon, Apple touch icon and PWA icons.');
+  await writePng(path.join(PUBLIC, 'favicon-32.png'), await renderTransparent(32));
+  await writePng(path.join(PUBLIC, 'apple-touch-icon.png'), await renderSquareIcon(180));
+  await writePng(path.join(PUBLIC, 'pwa-192.png'), await renderSquareIcon(192));
+  await writePng(path.join(PUBLIC, 'pwa-512.png'), await renderSquareIcon(512));
+  await writePng(path.join(PUBLIC, 'pwa-maskable-512.png'), await renderSquareIcon(512, 0.66));
+  await writePng(path.resolve(ROOT, '../../docs/favicon.png'), await renderTransparent(64));
+  console.log('Generated transparent web favicon, navy-backed touch/PWA icons and Docs favicon from the approved MA image.');
 }
 
 async function generateWindows() {
   const count = await createIco(path.join(ROOT, 'build', 'mealpha.ico'));
-  console.log('Generated Windows ICO with ' + count + ' resolutions from the canonical brand source.');
+  console.log('Generated Windows ICO with ' + count + ' resolutions from the approved MA image.');
 }
 
 async function generateAndroid() {
@@ -128,9 +112,9 @@ async function generateAndroid() {
 
   for (const [density, size] of Object.entries(legacySizes)) {
     const folder = path.join(resources, 'mipmap-' + density);
-    await writePng(path.join(folder, 'ic_launcher.png'), await renderIcon(size));
-    await writePng(path.join(folder, 'ic_launcher_round.png'), await renderIcon(size));
-    await writePng(path.join(folder, 'ic_launcher_foreground.png'), await renderForeground(foregroundSizes[density], 0.66));
+    await writePng(path.join(folder, 'ic_launcher.png'), await renderSquareIcon(size));
+    await writePng(path.join(folder, 'ic_launcher_round.png'), await renderSquareIcon(size));
+    await writePng(path.join(folder, 'ic_launcher_foreground.png'), await renderForeground(foregroundSizes[density]));
   }
 
   const values = path.join(resources, 'values');
@@ -150,7 +134,7 @@ async function generateAndroid() {
   await fs.writeFile(path.join(adaptive, 'ic_launcher.xml'), adaptiveXml);
   await fs.writeFile(path.join(adaptive, 'ic_launcher_round.xml'), adaptiveXml);
   await fs.rm(path.join(resources, 'drawable', 'ic_launcher_background.xml'), { force: true });
-  console.log('Generated Android legacy, round and adaptive icons at every density with a solid navy background.');
+  console.log('Generated Android legacy, round and adaptive icons from the approved circular MA image.');
 }
 
 async function verify(targets) {
@@ -159,20 +143,29 @@ async function verify(targets) {
     if (metadata.format !== 'png' || metadata.width !== size || metadata.height !== size) {
       throw new Error('Invalid generated icon: ' + file + ' (' + JSON.stringify(metadata) + ')');
     }
+    if (!metadata.hasAlpha) throw new Error('Generated icon lost its alpha channel: ' + file);
   };
+
   if (targets.includes('--web')) {
     await checkPng(path.join(PUBLIC, 'favicon-32.png'), 32);
     await checkPng(path.join(PUBLIC, 'apple-touch-icon.png'), 180);
     await checkPng(path.join(PUBLIC, 'pwa-192.png'), 192);
     await checkPng(path.join(PUBLIC, 'pwa-512.png'), 512);
     await checkPng(path.join(PUBLIC, 'pwa-maskable-512.png'), 512);
+    await checkPng(path.resolve(ROOT, '../../docs/favicon.png'), 64);
     const favicon = await fs.readFile(path.join(PUBLIC, 'favicon.ico'));
-    if (favicon.readUInt16LE(2) !== 1 || favicon.readUInt16LE(4) !== 7) throw new Error('favicon.ico is missing its seven-resolution directory.');
+    if (favicon.readUInt16LE(2) !== 1 || favicon.readUInt16LE(4) !== 7) {
+      throw new Error('favicon.ico is missing its seven-resolution directory.');
+    }
   }
+
   if (targets.includes('--windows')) {
     const ico = await fs.readFile(path.join(ROOT, 'build', 'mealpha.ico'));
-    if (ico.readUInt16LE(2) !== 1 || ico.readUInt16LE(4) !== 7) throw new Error('Windows ICO is missing its seven-resolution directory.');
+    if (ico.readUInt16LE(2) !== 1 || ico.readUInt16LE(4) !== 7) {
+      throw new Error('Windows ICO is missing its seven-resolution directory.');
+    }
   }
+
   if (targets.includes('--android')) {
     const resources = path.join(ROOT, 'android', 'app', 'src', 'main', 'res');
     const legacySizes = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
@@ -184,10 +177,13 @@ async function verify(targets) {
     }
     const adaptive = await fs.readFile(path.join(resources, 'mipmap-anydpi-v26', 'ic_launcher.xml'), 'utf8');
     const colors = await fs.readFile(path.join(resources, 'values', 'ic_launcher_background.xml'), 'utf8');
-    if (!adaptive.includes('@color/ic_launcher_background') || !adaptive.includes('@mipmap/ic_launcher_foreground') || !colors.includes('#07182D')) {
+    if (!adaptive.includes('@color/ic_launcher_background') ||
+        !adaptive.includes('@mipmap/ic_launcher_foreground') ||
+        !colors.includes('#07182D')) {
       throw new Error('Android adaptive icon must use the solid navy background and safe-zone foreground.');
     }
   }
+
   console.log('Brand asset verification passed for: ' + targets.join(', '));
 }
 
