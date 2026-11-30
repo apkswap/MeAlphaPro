@@ -20,20 +20,20 @@ const iconPrefix = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">',
   '  <title id="title">MeAlpha Pro app icon</title>',
-  '  <desc id="desc">The approved luminous blue and orange infinity-alpha mark with an upward arrow on a deep navy background.</desc>',
+  '  <desc id="desc">The metallic-gold MA monogram enclosed by a refined circular ring on a deep navy background.</desc>',
   '  <defs>',
-  '    <linearGradient id="iconBackground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b4b"/><stop offset=".48" stop-color="#07182d"/><stop offset="1" stop-color="#040d1b"/></linearGradient>',
-  '    <radialGradient id="iconBlueGlow" cx=".25" cy=".34" r=".62"><stop stop-color="#168ee8" stop-opacity=".38"/><stop offset="1" stop-color="#168ee8" stop-opacity="0"/></radialGradient>',
-  '    <radialGradient id="iconOrangeGlow" cx=".82" cy=".68" r=".48"><stop stop-color="#ff7a32" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a32" stop-opacity="0"/></radialGradient>',
-  '    <linearGradient id="iconRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cecff" stop-opacity=".72"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ff9b55" stop-opacity=".58"/></linearGradient>',
+  '    <linearGradient id="iconBackground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10213B"/><stop offset=".52" stop-color="#071426"/><stop offset="1" stop-color="#030914"/></linearGradient>',
+  '    <radialGradient id="iconBlueGlow" cx=".2" cy=".2" r=".75"><stop stop-color="#1B5CA8" stop-opacity=".34"/><stop offset="1" stop-color="#1B5CA8" stop-opacity="0"/></radialGradient>',
+  '    <radialGradient id="iconGoldGlow" cx=".78" cy=".72" r=".52"><stop stop-color="#C98A2F" stop-opacity=".2"/><stop offset="1" stop-color="#C98A2F" stop-opacity="0"/></radialGradient>',
+  '    <linearGradient id="iconRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE8A0" stop-opacity=".9"/><stop offset=".52" stop-color="#D59A3E" stop-opacity=".24"/><stop offset="1" stop-color="#8F571B" stop-opacity=".76"/></linearGradient>',
   '  </defs>',
   '  <rect width="1024" height="1024" fill="url(#iconBackground)"/>',
   '  <rect width="1024" height="1024" fill="url(#iconBlueGlow)"/>',
-  '  <rect width="1024" height="1024" fill="url(#iconOrangeGlow)"/>',
-  '  <g opacity=".12" stroke="#91c8f2" stroke-width="2"><path d="M96 256H928M96 384H928M96 512H928M96 640H928M96 768H928"/><path d="M256 96V928M384 96V928M512 96V928M640 96V928M768 96V928"/></g>',
-  '  <ellipse cx="512" cy="512" rx="430" ry="390" fill="none" stroke="#65cfff" stroke-opacity=".13" stroke-width="4"/>'
+  '  <rect width="1024" height="1024" fill="url(#iconGoldGlow)"/>',
+  '  <path d="M-80 790 C210 610 435 665 650 810 S1040 1000 1160 770" fill="none" stroke="#C18A3E" stroke-opacity=".12" stroke-width="3"/>',
+  '  <path d="M-100 225 C180 35 405 45 625 175 S980 370 1130 180" fill="none" stroke="#8CB6ED" stroke-opacity=".12" stroke-width="3"/>'
 ];
-const iconGroup = ['  <svg x="72" y="72" width="880" height="880" viewBox="0 0 768 542" preserveAspectRatio="xMidYMid meet">', BRAND_INNER, '  </svg>'];
+const iconGroup = ['  <svg x="72" y="72" width="880" height="880" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid meet">', BRAND_INNER, '  </svg>'];
 const iconSuffix = [
   '  <rect x="20" y="20" width="984" height="984" rx="218" fill="none" stroke="url(#iconRim)" stroke-width="5"/>',
   '  <rect x="34" y="34" width="956" height="956" rx="204" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="3"/>',
@@ -52,7 +52,7 @@ async function renderForeground(size, safeFraction = 0.66) {
   const innerSize = size - inset * 2;
   const svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">',
-    '  <svg x="' + inset + '" y="' + inset + '" width="' + innerSize + '" height="' + innerSize + '" viewBox="0 0 768 542" preserveAspectRatio="xMidYMid meet">',
+    '  <svg x="' + inset + '" y="' + inset + '" width="' + innerSize + '" height="' + innerSize + '" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid meet">',
     BRAND_INNER,
     '  </svg>',
     '</svg>'
