@@ -1,9 +1,8 @@
 /// <reference types="vite/client" />
 
-declare const __APP_VERSION__: string;
-declare const __APP_RELEASE_LABEL__: string;
-
 declare global {
+  const __APP_VERSION__: string;
+  const __APP_RELEASE_LABEL__: string;
   interface Window {
     mealphaDesktop?: {
       openExternal: (url: string) => Promise<void>;
