@@ -331,40 +331,44 @@ export default function Layout() {
   };
   return (
     <div className="mealpha-app-shell min-h-screen bg-background text-foreground md:flex">
-      <aside className={cn('relative z-50 hidden h-screen w-[88px] shrink-0 md:sticky md:top-0 md:block transition-[width] duration-300 ease-out', sidebarExpanded ? 'md:w-[256px]' : 'md:w-[88px]')} aria-label={fa ? 'ناوبری اصلی' : 'Primary navigation'}>
+      <aside
+        className={cn('relative z-50 hidden h-screen w-[88px] shrink-0 md:sticky md:top-0 md:block transition-[width] duration-300 ease-out', sidebarExpanded ? 'md:w-[256px]' : 'md:w-[88px]')}
+        aria-label={fa ? 'ناوبری اصلی' : 'Primary navigation'}
+        data-testid="desktop-sidebar-boundary"
+        onPointerEnter={() => {
+          if (sidebarCloseTimerRef.current !== null) {
+            window.clearTimeout(sidebarCloseTimerRef.current);
+            sidebarCloseTimerRef.current = null;
+          }
+          if (sidebarOpenTimerRef.current !== null) window.clearTimeout(sidebarOpenTimerRef.current);
+          sidebarOpenTimerRef.current = window.setTimeout(() => {
+            setSidebarHovered(true);
+            sidebarOpenTimerRef.current = null;
+          }, 160);
+        }}
+        onPointerLeave={() => {
+          if (sidebarOpenTimerRef.current !== null) {
+            window.clearTimeout(sidebarOpenTimerRef.current);
+            sidebarOpenTimerRef.current = null;
+          }
+          // Pointer departure must collapse the rail after pointer-based navigation.
+          if (!sidebarKeyboardNavigationRef.current) setSidebarFocused(false);
+          if (sidebarCloseTimerRef.current !== null) window.clearTimeout(sidebarCloseTimerRef.current);
+          sidebarCloseTimerRef.current = window.setTimeout(() => {
+            setSidebarHovered(false);
+            sidebarCloseTimerRef.current = null;
+          }, 180);
+        }}
+        onFocusCapture={() => {
+          // Only keyboard-originated focus should keep the hover sidebar expanded.
+          if (sidebarKeyboardNavigationRef.current) setSidebarFocused(true);
+        }}
+        onBlurCapture={event => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSidebarFocused(false);
+        }}
+      >
         <div
           className={cn('mealpha-sidebar-panel absolute inset-y-4 start-3 z-50 flex flex-col rounded-[30px] border py-3 text-white shadow-2xl transition-[width] duration-300 ease-out', sidebarExpanded ? 'w-[232px] px-2.5' : 'w-[68px] px-1.5')}
-          onMouseEnter={() => {
-            if (sidebarCloseTimerRef.current !== null) {
-              window.clearTimeout(sidebarCloseTimerRef.current);
-              sidebarCloseTimerRef.current = null;
-            }
-            if (sidebarOpenTimerRef.current !== null) window.clearTimeout(sidebarOpenTimerRef.current);
-            sidebarOpenTimerRef.current = window.setTimeout(() => {
-              setSidebarHovered(true);
-              sidebarOpenTimerRef.current = null;
-            }, 200);
-          }}
-          onMouseLeave={() => {
-            if (sidebarOpenTimerRef.current !== null) {
-              window.clearTimeout(sidebarOpenTimerRef.current);
-              sidebarOpenTimerRef.current = null;
-            }
-            // Pointer departure must not leave the sidebar expanded because a clicked item kept focus.
-            if (!sidebarKeyboardNavigationRef.current) setSidebarFocused(false);
-            if (sidebarCloseTimerRef.current !== null) window.clearTimeout(sidebarCloseTimerRef.current);
-            sidebarCloseTimerRef.current = window.setTimeout(() => {
-              setSidebarHovered(false);
-              sidebarCloseTimerRef.current = null;
-            }, 200);
-          }}
-          onFocusCapture={() => {
-            // Only keyboard-originated focus should keep the hover sidebar expanded.
-            if (sidebarKeyboardNavigationRef.current) setSidebarFocused(true);
-          }}
-          onBlurCapture={event => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSidebarFocused(false);
-          }}
         >
           <div className={cn('mb-4 flex min-h-14 items-center gap-1', sidebarExpanded ? 'justify-between' : 'justify-center')}>
             <NavLink to="/" title="MeAlpha" className={cn('flex min-w-0 items-center rounded-2xl transition-colors hover:bg-white/5', sidebarExpanded ? 'flex-1 justify-start gap-2 px-1 py-1' : 'h-14 w-14 min-w-14 shrink-0 justify-center')}>
