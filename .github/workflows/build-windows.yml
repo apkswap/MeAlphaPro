@@ -19,6 +19,7 @@ on:
       - ui/command-center-navigation-refresh
       - fix/deep-ui-audit-2026-11-28
       - fix/brand-logo-outside-dismiss-2026-11-28
+      - feat/mealpha-gold-ma-logo-taskbar-delay-2026-11-30
     paths:
       - "apps/**"
       - "packages/**"
