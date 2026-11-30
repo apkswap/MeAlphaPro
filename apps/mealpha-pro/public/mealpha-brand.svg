@@ -1,32 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="768" height="542" viewBox="0 0 768 542" fill="none">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 768 768" fill="none" role="img" aria-labelledby="brandTitle brandDesc">
+  <title id="brandTitle">MeAlpha Pro — MA monogram</title>
+  <desc id="brandDesc">A refined metallic-gold MA monogram enclosed by a circular ring, with a small star highlight.</desc>
   <defs>
-    <linearGradient id="blue" x1="110" y1="145" x2="590" y2="430" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#46F0FF"/><stop offset=".24" stop-color="#087EFF"/><stop offset=".56" stop-color="#063DD0"/><stop offset=".82" stop-color="#071C72"/><stop offset="1" stop-color="#28CFFF"/>
+    <linearGradient id="gold" x1="180" y1="180" x2="610" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1B8"/>
+      <stop offset=".18" stop-color="#E9B84F"/>
+      <stop offset=".42" stop-color="#A96316"/>
+      <stop offset=".63" stop-color="#FFE28A"/>
+      <stop offset=".82" stop-color="#C47B20"/>
+      <stop offset="1" stop-color="#FFF0B0"/>
     </linearGradient>
-    <linearGradient id="blue-highlight" x1="180" y1="176" x2="523" y2="386" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#D7FFFF" stop-opacity=".92"/><stop offset=".35" stop-color="#63EFFF" stop-opacity=".68"/><stop offset=".72" stop-color="#4BA4FF" stop-opacity=".12"/><stop offset="1" stop-color="#9CEBFF" stop-opacity=".5"/>
+    <linearGradient id="goldEdge" x1="170" y1="210" x2="620" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9D8"/>
+      <stop offset=".48" stop-color="#D99B37"/>
+      <stop offset="1" stop-color="#8E4D10"/>
     </linearGradient>
-    <linearGradient id="orange" x1="312" y1="365" x2="672" y2="67" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#D92B09"/><stop offset=".25" stop-color="#FF7200"/><stop offset=".55" stop-color="#FFB000"/><stop offset=".82" stop-color="#FFE94D"/><stop offset="1" stop-color="#FF8B00"/>
+    <linearGradient id="ringGold" x1="140" y1="130" x2="630" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF2BC"/>
+      <stop offset=".3" stop-color="#D99A36"/>
+      <stop offset=".58" stop-color="#9B5B19"/>
+      <stop offset=".78" stop-color="#F8D77E"/>
+      <stop offset="1" stop-color="#B87522"/>
     </linearGradient>
-    <linearGradient id="orange-highlight" x1="392" y1="290" x2="665" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF6C20" stop-opacity=".18"/><stop offset=".45" stop-color="#FFF5A4" stop-opacity=".82"/><stop offset="1" stop-color="#FFF7B0"/>
-    </linearGradient>
-    <linearGradient id="arrow" x1="613" y1="135" x2="699" y2="25" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF9000"/><stop offset=".56" stop-color="#FFD02B"/><stop offset="1" stop-color="#FFF56B"/>
-    </linearGradient>
-    <filter id="depth" x="20" y="0" width="740" height="540" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    <radialGradient id="goldGlow" cx="0" cy="0" r="1" gradientTransform="matrix(260 0 0 260 590 168)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD978" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#FFD978" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="emblemShadow" x="90" y="115" width="590" height="570" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+      <feOffset dx="5" dy="10" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="starGlow" x="560" y="90" width="145" height="145" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <g filter="url(#depth)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M112 278 C112 184 211 143 290 198 L482 335 C561 392 668 351 676 272 C684 193 609 148 541 185 C466 226 378 340 291 382 C208 424 112 365 112 278 Z" stroke="#061544" stroke-width="112" opacity=".8"/>
-    <path d="M112 278 C112 184 211 143 290 198 L482 335 C561 392 668 351 676 272 C684 193 609 148 541 185 C466 226 378 340 291 382 C208 424 112 365 112 278 Z" stroke="url(#blue)" stroke-width="86"/>
-    <path d="M145 220 C177 164 236 165 286 201 L472 335 C533 379 595 369 636 333" stroke="url(#blue-highlight)" stroke-width="17" opacity=".88"/>
-    <path d="M295 365 C383 292 449 216 516 160 C560 123 602 96 654 79" stroke="#7C2606" stroke-width="104" opacity=".45"/>
-    <path d="M295 365 C383 292 449 216 516 160 C560 123 602 96 654 79" stroke="url(#orange)" stroke-width="78"/>
-    <path d="M337 331 C411 269 476 198 536 151 C578 118 611 99 648 84" stroke="url(#orange-highlight)" stroke-width="14" opacity=".9"/>
-    <path d="M592 65 L718 17 L682 153 L649 111 C628 129 610 147 590 166 L548 121 C563 101 578 83 592 65 Z" fill="url(#arrow)" stroke="#B83B05" stroke-width="7"/>
-    <path d="M599 73 L700 34 L674 126" stroke="#FFF5A8" stroke-width="8" opacity=".88"/>
+  <circle cx="384" cy="384" r="294" fill="url(#goldGlow)"/>
+  <circle cx="384" cy="384" r="292" stroke="#6D410F" stroke-opacity=".58" stroke-width="22"/>
+  <circle cx="384" cy="384" r="292" stroke="url(#ringGold)" stroke-width="13"/>
+  <circle cx="384" cy="384" r="276" stroke="#FFF1B8" stroke-opacity=".26" stroke-width="2"/>
+  <g filter="url(#emblemShadow)" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M174 520 L270 264 L382 432 L494 264 L594 520" stroke="#75420F" stroke-width="82" opacity=".66"/>
+    <path d="M174 520 L270 264 L382 432 L494 264 L594 520" stroke="url(#gold)" stroke-width="58"/>
+    <path d="M174 520 L270 264 L382 432 L494 264 L594 520" stroke="#FFF4C7" stroke-opacity=".54" stroke-width="8"/>
+    <path d="M430 402 H560" stroke="#895013" stroke-width="58" opacity=".52"/>
+    <path d="M430 402 H560" stroke="url(#goldEdge)" stroke-width="36"/>
+    <path d="M436 392 H555" stroke="#FFF3C0" stroke-opacity=".55" stroke-width="5"/>
+  </g>
+  <g filter="url(#starGlow)">
+    <path d="M628 112 L641 151 L680 164 L641 177 L628 216 L615 177 L576 164 L615 151 Z" fill="url(#gold)"/>
+    <circle cx="628" cy="164" r="5" fill="#FFFCE7"/>
   </g>
 </svg>
